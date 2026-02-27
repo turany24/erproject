@@ -1,0 +1,3 @@
+{
+  "/api/teklifler/[id]/pdf/route": "app/api/teklifler/[id]/pdf/route.js"
+}

@@ -1,0 +1,299 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+}
+
+enum Role {
+  ADMIN
+  ACCOUNTANT
+}
+
+model User {
+  id        Int      @id @default(autoincrement())
+  email     String   @unique
+  password  String // bcrypt ile hashlenmiş
+  name      String
+  role      Role     @default(ACCOUNTANT)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+model Firma {
+  id            Int       @id @default(autoincrement())
+  unvan         String    @unique
+  vergiNumarasi String?   @unique
+  vergiDairesi  String
+  telefon       String?
+  email         String?
+  sehir         String
+  ilce          String
+  adres         String
+  postaKodu     String?
+  createdAt     DateTime  @default(now())
+  updatedAt     DateTime  @updatedAt
+  deletedAt     DateTime? // Soft delete (audit için)
+
+  // İlişkiler
+  musterileri  Musteri[]
+  teklifleri   Teklif[]
+  sozlesmeleri Sozlesme[]
+  sevkiyatlari Sevkiyat[]
+}
+
+model Musteri {
+  id        Int      @id @default(autoincrement())
+  adSoyad   String
+  telefon   String?
+  email     String?
+  gorev     String?
+  firmaId   Int
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  // İlişkiler
+  firma Firma @relation(fields: [firmaId], references: [id], onDelete: Cascade)
+
+  @@map("Musteri")
+}
+
+model Urun {
+  id        Int    @id @default(autoincrement())
+  genislik  String // "120", "87.5", "Y" gibi değerlere izin verir
+  yukseklik String // "120", "87.5", "Y" gibi değerlere izin verir
+  derinlik  String // "50", "87.5", "Y" gibi değerlere izin verir
+  ad        String @unique // Otomatik oluşturulacak: "120x87.5x50"
+
+  // İlişkiler
+  teklifUrunleri   TeklifUrun[]
+  sozlesmeUrunleri SozlesmeUrun[]
+  sevkiyatUrunleri SevkiyatUrun[]
+}
+
+enum OdemeTuru {
+  NAKIT
+  CEK
+}
+
+model Sozlesme {
+  id             String    @id // Özel format: "1.1", "1.2" vb.
+  firmaId        Int
+  siraNo         Int // Firmadaki sıra numarası
+  tur            String
+  durum          String    @default("TASLAK") // TASLAK, AKTIF, BITMIS
+  tarihi         DateTime
+  baslagicTarihi DateTime?
+  bitisTarihi    DateTime?
+  projeAdresi    String
+
+  // Kiralama ve Geri Alışlı Satış için
+  sozlesmeSuresi   Int?
+  kiraUzamaYuzdesi Float?
+  aylikKiraUcreti  Float?
+
+  // Sadece Kiralama için
+  hasarliUrunBedeli  Float?
+  teminatBedeli      Float?
+  iscilikBirimUcreti Float?
+
+  // Sadece Geri Alışlı Satış için
+  geriAlisBedeli Float?
+
+  // Sadece Satış için
+  satisBirimUcreti Float?
+
+  // Ödeme Bilgileri
+  nakitYuzdesi Float?
+  cekVadeleri  String?
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  // İlişkiler
+  firma        Firma          @relation(fields: [firmaId], references: [id])
+  urunleri     SozlesmeUrun[]
+  sevkiyatlari Sevkiyat[]
+  uzatmas      Uzatma[]
+  iskontos     Iskonto[]
+  odemes       Odeme[]
+
+  @@unique([firmaId, siraNo])
+}
+
+model SozlesmeUrun {
+  id            Int     @id @default(autoincrement())
+  sozlesmeId    String
+  urunId        Int
+  miktar        Int
+  iscilikUygula Boolean @default(false)
+
+  // İlişkiler
+  sozlesme Sozlesme @relation(fields: [sozlesmeId], references: [id], onDelete: Cascade)
+  urun     Urun     @relation(fields: [urunId], references: [id])
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+model Teklif {
+  id               String   @id // Özel format: "T1.1", "T1.2" vb.
+  firmaId          Int
+  siraNo           Int
+  tur              String
+  durum            String   @default("TASLAK") // TASLAK, GONDERILDI, ONAYLANDI, REDDEDILDI
+  tarihi           DateTime
+  gecerlilikTarihi DateTime
+  teklifSuresi     Int?
+
+  // Kiralama için gerekli alanlar
+  hasarliUrunBedeli Float?
+  teminatBedeli     Float?
+
+  // Ödeme Bilgileri
+  nakitYuzdesi Float?
+  cekVadeleri  String?
+
+  // Teklif Notu
+  teklifNotu String?
+
+  createdAt DateTime  @default(now())
+  updatedAt DateTime  @updatedAt
+  deletedAt DateTime? // Soft delete (audit için)
+
+  // İlişkiler
+  firma    Firma        @relation(fields: [firmaId], references: [id])
+  urunleri TeklifUrun[]
+
+  @@unique([firmaId, siraNo])
+}
+
+model TeklifUrun {
+  id       Int    @id @default(autoincrement())
+  teklifId String
+  urunId   Int
+  miktar   Int
+
+  // Her ürün için ayrı fiyatlar
+  aylikKiraUcreti    Float? // Kiralama ve Geri Alışlı Satış için
+  satisBirimUcreti   Float? // Satış ve Geri Alışlı Satış için
+  iscilikBirimUcreti Float? // Sadece Kiralama için
+  geriAlisBedeli     Float? // Sadece Geri Alışlı Satış için
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  // İlişkiler
+  teklif Teklif @relation(fields: [teklifId], references: [id], onDelete: Cascade)
+  urun   Urun   @relation(fields: [urunId], references: [id])
+}
+
+model Sevkiyat {
+  id           String    @id // Custom format: "1.1.1", "1.1.2" (sözleşme bazlı) veya "1.S.1", "1.S.2" (sözleşmesiz, firma bazlı)
+  firmaId      Int
+  sozlesmeId   String? // Sözleşme ID: "1.1", "1.2"
+  siraNo       Int // Sözleşmedeki veya firmadaki sevkiyat sıra numarası
+  tur          String
+  durum        String    @default("TASLAK") // TASLAK, ONAY_BEKLIYOR, REDDEDILDI, ONAYLANDI, IRSALIYE_OLUSTURULDU, SEVK_TAMAMLANDI, IPTAL
+  tarihi       DateTime
+  notu         String? // İsteğe bağlı not alanı
+  soforAdi     String?
+  soforSoyadi  String?
+  soforTelefon String?
+  soforTCKN    String?
+  plaka        String
+  sehir        String
+  ilce         String
+  adres        String
+  postaKodu    String?
+  createdAt    DateTime  @default(now())
+  updatedAt    DateTime  @updatedAt
+  deletedAt    DateTime? // Soft delete (audit için)
+
+  // İlişkiler
+  firma    Firma          @relation(fields: [firmaId], references: [id])
+  sozlesme Sozlesme?      @relation(fields: [sozlesmeId], references: [id])
+  urunleri SevkiyatUrun[]
+
+  @@unique([sozlesmeId, siraNo]) // Aynı sözleşme için sıra numarası benzersiz
+}
+
+model SevkiyatUrun {
+  id            Int     @id @default(autoincrement())
+  sevkiyatId    String // Sevkiyat ID: "1.1.1", "1.1.2"
+  urunId        Int // Ürün ID integer format
+  miktar        Int
+  durum         String
+  iscilikUygula Boolean @default(false) // Bu ürün sevkiyatında işçilik uygulanacak mı?
+
+  // İlişkiler
+  sevkiyat Sevkiyat @relation(fields: [sevkiyatId], references: [id], onDelete: Cascade)
+  urun     Urun     @relation(fields: [urunId], references: [id])
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+model Uzatma {
+  id                   Int      @id @default(autoincrement())
+  sozlesmeId           String // Sözleşme ID: "1.1", "1.2"
+  siraNo               Int // Sözleşmedeki uzatma sıra numarası
+  baslagicTarihi       DateTime
+  bitisTarihi          DateTime
+  miktar               Int
+  zamliAylikKiraUcreti Float
+  notu                 String? // İsteğe bağlı not alanı
+
+  // İlişkiler
+  sozlesme Sozlesme @relation(fields: [sozlesmeId], references: [id], onDelete: Cascade)
+
+  createdAt DateTime  @default(now())
+  updatedAt DateTime  @updatedAt
+  deletedAt DateTime? // Soft delete (audit için)
+
+  @@unique([sozlesmeId, siraNo]) // Aynı sözleşme için sıra numarası benzersiz
+}
+
+model Iskonto {
+  id         String   @id // Custom format: "1.1.I.1", "1.1.I.2" (sözleşme bazlı)
+  sozlesmeId String // Sözleşme ID: "1.1", "1.2"
+  siraNo     Int // Sözleşmedeki iskonto sıra numarası
+  tutar      Float
+  tarihi     DateTime
+  notu       String? // İsteğe bağlı not alanı
+
+  // İlişkiler
+  sozlesme Sozlesme @relation(fields: [sozlesmeId], references: [id], onDelete: Cascade)
+
+  createdAt DateTime  @default(now())
+  updatedAt DateTime  @updatedAt
+  deletedAt DateTime? // Soft delete (audit için)
+
+  @@unique([sozlesmeId, siraNo]) // Aynı sözleşme için sıra numarası benzersiz
+}
+
+model Odeme {
+  id         String    @id // Custom format: "1.1.P.1", "1.1.P.2" (sözleşme bazlı)
+  sozlesmeId String // Sözleşme ID: "1.1", "1.2"
+  siraNo     Int // Sözleşmedeki ödeme sıra numarası
+  tutar      Float
+  tur        String?   @default("NAKIT") // Deprecated: odemeTuru kullan
+  tarihi     DateTime? @default(now()) // Deprecated: islemTarihi kullan
+  vadeTarihi DateTime? // Çek/Senet vadesi veya Planlanan ödeme tarihi
+  durum      String    @default("ONAYLANDI") // BEKLIYOR, ONAYLANDI, IPTAL, KARSILIKSIZ, IADE
+  notu       String? // Deprecated: aciklama kullan
+
+  // İlişkiler
+  sozlesme Sozlesme @relation(fields: [sozlesmeId], references: [id], onDelete: Cascade)
+
+  createdAt DateTime  @default(now())
+  updatedAt DateTime  @updatedAt
+  deletedAt DateTime? // Soft delete (audit için)
+
+  @@unique([sozlesmeId, siraNo]) // Aynı sözleşme için sıra numarası benzersiz
+  @@index([durum])
+}

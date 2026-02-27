@@ -1,0 +1,3586 @@
+{
+  "version": "1.0.0",
+  "timestamp": 1772179680426,
+  "files": [
+    [
+      "src/middleware.ts",
+      {
+        "path": "src/middleware.ts",
+        "role": "unknown",
+        "layer": "middleware",
+        "exports": [
+          "middleware",
+          "config"
+        ],
+        "imports": [
+          {
+            "source": "next/server",
+            "specifiers": [
+              "NextResponse"
+            ],
+            "isTypeOnly": false
+          },
+          {
+            "source": "next/server",
+            "specifiers": [
+              "NextRequest"
+            ],
+            "isTypeOnly": true
+          },
+          {
+            "source": "next-auth/jwt",
+            "specifiers": [
+              "getToken"
+            ],
+            "isTypeOnly": false
+          }
+        ],
+        "complexity": 8,
+        "loc": 40,
+        "functions": [
+          {
+            "name": "middleware",
+            "file": "src/middleware.ts",
+            "startLine": 7,
+            "endLine": 46,
+            "params": [
+              {
+                "name": "request",
+                "type": "NextRequest",
+                "optional": false
+              }
+            ],
+            "returnType": "void",
+            "complexity": 8,
+            "isAsync": true,
+            "hasSideEffects": false,
+            "issues": []
+          }
+        ]
+      }
+    ],
+    [
+      "src/app/(dashboard)/calendar/types.ts",
+      {
+        "path": "src/app/(dashboard)/calendar/types.ts",
+        "role": "type",
+        "layer": "unknown",
+        "exports": [
+          "CalendarEvent",
+          "Calendar"
+        ],
+        "imports": [],
+        "complexity": 0,
+        "loc": 19,
+        "functions": []
+      }
+    ],
+    [
+      "src/app/(dashboard)/calendar/data.ts",
+      {
+        "path": "src/app/(dashboard)/calendar/data.ts",
+        "role": "unknown",
+        "layer": "unknown",
+        "exports": [
+          "events",
+          "eventDates",
+          "calendars",
+          "eventsData",
+          "eventDatesData",
+          "calendarsData"
+        ],
+        "imports": [
+          {
+            "source": "./types",
+            "specifiers": [
+              "CalendarEvent",
+              "Calendar"
+            ],
+            "isTypeOnly": false
+          },
+          {
+            "source": "./data/events.json",
+            "specifiers": [
+              "eventsData"
+            ],
+            "isTypeOnly": false
+          },
+          {
+            "source": "./data/event-dates.json",
+            "specifiers": [
+              "eventDatesData"
+            ],
+            "isTypeOnly": false
+          },
+          {
+            "source": "./data/calendars.json",
+            "specifiers": [
+              "calendarsData"
+            ],
+            "isTypeOnly": false
+          }
+        ],
+        "complexity": 0,
+        "loc": 34,
+        "functions": []
+      }
+    ],
+    [
+      "src/app/(dashboard)/calendar/use-calendar.ts",
+      {
+        "path": "src/app/(dashboard)/calendar/use-calendar.ts",
+        "role": "unknown",
+        "layer": "unknown",
+        "exports": [
+          "UseCalendarState",
+          "UseCalendarActions",
+          "UseCalendarReturn",
+          "useCalendar"
+        ],
+        "imports": [
+          {
+            "source": "react",
+            "specifiers": [
+              "useState",
+              "useCallback"
+            ],
+            "isTypeOnly": false
+          },
+          {
+            "source": "./types",
+            "specifiers": [
+              "CalendarEvent"
+            ],
+            "isTypeOnly": false
+          }
+        ],
+        "complexity": 1,
+        "loc": 72,
+        "functions": [
+          {
+            "name": "useCalendar",
+            "file": "src/app/(dashboard)/calendar/use-calendar.ts",
+            "startLine": 29,
+            "endLine": 90,
+            "params": [
+              {
+                "name": "initialEvents",
+                "type": "CalendarEvent[]",
+                "optional": true
+              }
+            ],
+            "returnType": "UseCalendarReturn",
+            "complexity": 1,
+            "isAsync": false,
+            "hasSideEffects": false,
+            "issues": []
+          }
+        ]
+      }
+    ],
+    [
+      "src/app/(dashboard)/chat/use-chat.ts",
+      {
+        "path": "src/app/(dashboard)/chat/use-chat.ts",
+        "role": "unknown",
+        "layer": "unknown",
+        "exports": [
+          "User",
+          "Message",
+          "Conversation",
+          "useChat"
+        ],
+        "imports": [
+          {
+            "source": "zustand",
+            "specifiers": [
+              "create"
+            ],
+            "isTypeOnly": false
+          }
+        ],
+        "complexity": 0,
+        "loc": 129,
+        "functions": []
+      }
+    ],
+    [
+      "src/app/(dashboard)/dashboard/schemas/task-schema.ts",
+      {
+        "path": "src/app/(dashboard)/dashboard/schemas/task-schema.ts",
+        "role": "unknown",
+        "layer": "unknown",
+        "exports": [
+          "schema",
+          "Task"
+        ],
+        "imports": [
+          {
+            "source": "zod",
+            "specifiers": [
+              "z"
+            ],
+            "isTypeOnly": false
+          }
+        ],
+        "complexity": 0,
+        "loc": 11,
+        "functions": []
+      }
+    ],
+    [
+      "src/app/(dashboard)/firmalar/[id]/schemas/task-schema.ts",
+      {
+        "path": "src/app/(dashboard)/firmalar/[id]/schemas/task-schema.ts",
+        "role": "unknown",
+        "layer": "unknown",
+        "exports": [
+          "schema",
+          "Task"
+        ],
+        "imports": [
+          {
+            "source": "zod",
+            "specifiers": [
+              "z"
+            ],
+            "isTypeOnly": false
+          }
+        ],
+        "complexity": 0,
+        "loc": 11,
+        "functions": []
+      }
+    ],
+    [
+      "src/lib/services/base-api-service.ts",
+      {
+        "path": "src/lib/services/base-api-service.ts",
+        "role": "service",
+        "layer": "service",
+        "exports": [
+          "ApiResponse",
+          "BaseApiService"
+        ],
+        "imports": [],
+        "complexity": 11,
+        "loc": 64,
+        "functions": [
+          {
+            "name": "request",
+            "file": "src/lib/services/base-api-service.ts",
+            "startLine": 21,
+            "endLine": 53,
+            "params": [
+              {
+                "name": "path",
+                "type": "string",
+                "optional": false
+              },
+              {
+                "name": "options",
+                "type": "RequestInit",
+                "optional": true
+              }
+            ],
+            "returnType": "Promise<ApiResponse<T>>",
+            "complexity": 7,
+            "isAsync": true,
+            "hasSideEffects": false,
+            "issues": []
+          },
+          {
+            "name": "get",
+            "file": "src/lib/services/base-api-service.ts",
+            "startLine": 55,
+            "endLine": 57,
+            "params": [
+              {
+                "name": "path",
+                "type": "string",
+                "optional": false
+              }
+            ],
+            "returnType": "Promise<ApiResponse<T>>",
+            "complexity": 1,
+            "isAsync": true,
+            "hasSideEffects": false,
+            "issues": []
+          },
+          {
+            "name": "post",
+            "file": "src/lib/services/base-api-service.ts",
+            "startLine": 59,
+            "endLine": 68,
+            "params": [
+              {
+                "name": "path",
+                "type": "string",
+                "optional": false
+              },
+              {
+                "name": "body",
+                "type": "unknown",
+                "optional": false
+              },
+              {
+                "name": "_options",
+                "type": "{ schema?: unknown }",
+                "optional": true
+              }
+            ],
+            "returnType": "Promise<ApiResponse<T>>",
+            "complexity": 1,
+            "isAsync": true,
+            "hasSideEffects": false,
+            "issues": []
+          },
+          {
+            "name": "put",
+            "file": "src/lib/services/base-api-service.ts",
+            "startLine": 70,
+            "endLine": 79,
+            "params": [
+              {
+                "name": "path",
+                "type": "string",
+                "optional": false
+              },
+              {
+                "name": "body",
+                "type": "unknown",
+                "optional": false
+              },
+              {
+                "name": "_options",
+                "type": "{ schema?: unknown }",
+                "optional": true
+              }
+            ],
+            "returnType": "Promise<ApiResponse<T>>",
+            "complexity": 1,
+            "isAsync": true,
+            "hasSideEffects": false,
+            "issues": []
+          },
+          {
+            "name": "delete",
+            "file": "src/lib/services/base-api-service.ts",
+            "startLine": 81,
+            "endLine": 83,
+            "params": [
+              {
+                "name": "path",
+                "type": "string",
+                "optional": false
+              }
+            ],
+            "returnType": "Promise<ApiResponse<T>>",
+            "complexity": 1,
+            "isAsync": true,
+            "hasSideEffects": false,
+            "issues": []
+          }
+        ]
+      }
+    ],
+    [
+      "src/lib/services/firma-service.ts",
+      {
+        "path": "src/lib/services/firma-service.ts",
+        "role": "service",
+        "layer": "service",
+        "exports": [
+          "Musteri",
+          "Firma",
+          "GetFirmalarResult",
+          "GetFirmalarParams",
+          "FirmaService",
+          "firmaService"
+        ],
+        "imports": [
+          {
+            "source": "./base-api-service",
+            "specifiers": [
+              "BaseApiService",
+              "ApiResponse"
+            ],
+            "isTypeOnly": false
+          }
+        ],
+        "complexity": 12,
+        "loc": 96,
+        "functions": [
+          {
+            "name": "getFirmalar",
+            "file": "src/lib/services/firma-service.ts",
+            "startLine": 55,
+            "endLine": 69,
+            "params": [
+              {
+                "name": "params",
+                "type": "GetFirmalarParams",
+                "optional": true
+              }
+            ],
+            "returnType": "Promise<ApiResponse<GetFirmalarResult>>",
+            "complexity": 8,
+            "isAsync": true,
+            "hasSideEffects": false,
+            "issues": []
+          },
+          {
+            "name": "getFirmaById",
+            "file": "src/lib/services/firma-service.ts",
+            "startLine": 72,
+            "endLine": 74,
+            "params": [
+              {
+                "name": "id",
+                "type": "string",
+                "optional": false
+              }
+            ],
+            "returnType": "Promise<ApiResponse<Firma>>",
+            "complexity": 1,
+            "isAsync": true,
+            "hasSideEffects": false,
+            "issues": []
+          },
+          {
+            "name": "createFirma",
+            "file": "src/lib/services/firma-service.ts",
+            "startLine": 77,
+            "endLine": 89,
+            "params": [
+              {
+                "name": "data",
+                "type": "{\n    unvan: string;\n    vergiNumarasi?: string | null;\n    vergiDairesi: string;\n    telefon?: string | null;\n    email?: string | null;\n    sehir: string;\n    ilce: string;\n    adres: string;\n    postaKodu?: string | null;\n  }",
+                "optional": false
+              }
+            ],
+            "returnType": "Promise<ApiResponse<Firma>>",
+            "complexity": 1,
+            "isAsync": true,
+            "hasSideEffects": false,
+            "issues": []
+          },
+          {
+            "name": "updateFirma",
+            "file": "src/lib/services/firma-service.ts",
+            "startLine": 92,
+            "endLine": 107,
+            "params": [
+              {
+                "name": "id",
+                "type": "string",
+                "optional": false
+              },
+              {
+                "name": "data",
+                "type": "{\n      unvan: string;\n      vergiNumarasi?: string | null;\n      vergiDairesi: string;\n      telefon?: string | null;\n      email?: string | null;\n      sehir: string;\n      ilce: string;\n      adres: string;\n      postaKodu?: string | null;\n    }",
+                "optional": false
+              }
+            ],
+            "returnType": "Promise<ApiResponse<Firma>>",
+            "complexity": 1,
+            "isAsync": true,
+            "hasSideEffects": false,
+            "issues": []
+          },
+          {
+            "name": "deleteFirma",
+            "file": "src/lib/services/firma-service.ts",
+            "startLine": 110,
+            "endLine": 114,
+            "params": [
+              {
+                "name": "id",
+                "type": "string",
+                "optional": false
+              }
+            ],
+            "returnType": "Promise<ApiResponse<{ message?: string }>>",
+            "complexity": 1,
+            "isAsync": true,
+            "hasSideEffects": false,
+            "issues": []
+          }
+        ]
+      }
+    ],
+    [
+      "src/app/(dashboard)/firmalar/data/schema.ts",
+      {
+        "path": "src/app/(dashboard)/firmalar/data/schema.ts",
+        "role": "unknown",
+        "layer": "unknown",
+        "exports": [
+          "Firma",
+          "Musteri"
+        ],
+        "imports": [],
+        "complexity": 0,
+        "loc": 1,
+        "functions": []
+      }
+    ],
+    [
+      "src/app/(dashboard)/mail/use-mail.ts",
+      {
+        "path": "src/app/(dashboard)/mail/use-mail.ts",
+        "role": "unknown",
+        "layer": "unknown",
+        "exports": [
+          "useMail"
+        ],
+        "imports": [
+          {
+            "source": "zustand",
+            "specifiers": [
+              "create"
+            ],
+            "isTypeOnly": false
+          },
+          {
+            "source": "./data",
+            "specifiers": [
+              "Mail"
+            ],
+            "isTypeOnly": true
+          },
+          {
+            "source": "./data",
+            "specifiers": [
+              "mails"
+            ],
+            "isTypeOnly": false
+          }
+        ],
+        "complexity": 1,
+        "loc": 17,
+        "functions": [
+          {
+            "name": "useMail",
+            "file": "src/app/(dashboard)/mail/use-mail.ts",
+            "startLine": 16,
+            "endLine": 20,
+            "params": [],
+            "returnType": "[Config, (newState: Partial<Config>) => void]",
+            "complexity": 1,
+            "isAsync": false,
+            "hasSideEffects": false,
+            "issues": []
+          }
+        ]
+      }
+    ],
+    [
+      "src/app/(dashboard)/tasks/data/schema.ts",
+      {
+        "path": "src/app/(dashboard)/tasks/data/schema.ts",
+        "role": "unknown",
+        "layer": "unknown",
+        "exports": [
+          "taskSchema",
+          "Task"
+        ],
+        "imports": [
+          {
+            "source": "zod",
+            "specifiers": [
+              "z"
+            ],
+            "isTypeOnly": false
+          }
+        ],
+        "complexity": 0,
+        "loc": 9,
+        "functions": []
+      }
+    ],
+    [
+      "src/lib/database/prisma.ts",
+      {
+        "path": "src/lib/database/prisma.ts",
+        "role": "unknown",
+        "layer": "unknown",
+        "exports": [
+          "prisma"
+        ],
+        "imports": [
+          {
+            "source": "node:path",
+            "specifiers": [
+              "path"
+            ],
+            "isTypeOnly": false
+          },
+          {
+            "source": "@prisma/client",
+            "specifiers": [
+              "PrismaClient"
+            ],
+            "isTypeOnly": false
+          },
+          {
+            "source": "@prisma/adapter-libsql",
+            "specifiers": [
+              "PrismaLibSql"
+            ],
+            "isTypeOnly": false
+          }
+        ],
+        "complexity": 5,
+        "loc": 22,
+        "functions": [
+          {
+            "name": "createPrismaClient",
+            "file": "src/lib/database/prisma.ts",
+            "startLine": 7,
+            "endLine": 21,
+            "params": [],
+            "returnType": "void",
+            "complexity": 5,
+            "isAsync": false,
+            "hasSideEffects": false,
+            "issues": []
+          }
+        ]
+      }
+    ],
+    [
+      "src/lib/auth.ts",
+      {
+        "path": "src/lib/auth.ts",
+        "role": "unknown",
+        "layer": "unknown",
+        "exports": [
+          "authOptions"
+        ],
+        "imports": [
+          {
+            "source": "next-auth",
+            "specifiers": [
+              "NextAuthOptions"
+            ],
+            "isTypeOnly": true
+          },
+          {
+            "source": "next-auth/providers/credentials",
+            "specifiers": [
+              "CredentialsProvider"
+            ],
+            "isTypeOnly": false
+          },
+          {
+            "source": "bcryptjs",
+            "specifiers": [
+              "compare"
+            ],
+            "isTypeOnly": false
+          },
+          {
+            "source": "@/lib/database/prisma",
+            "specifiers": [
+              "prisma"
+            ],
+            "isTypeOnly": false
+          }
+        ],
+        "complexity": 9,
+        "loc": 71,
+        "functions": [
+          {
+            "name": "authorize",
+            "file": "src/lib/auth.ts",
+            "startLine": 42,
+            "endLine": 59,
+            "params": [
+              {
+                "name": "credentials",
+                "type": "any",
+                "optional": false
+              }
+            ],
+            "returnType": "void",
+            "complexity": 5,
+            "isAsync": true,
+            "hasSideEffects": false,
+            "issues": []
+          },
+          {
+            "name": "jwt",
+            "file": "src/lib/auth.ts",
+            "startLine": 63,
+            "endLine": 69,
+            "params": [
+              {
+                "name": "{ token, user }",
+                "type": "any",
+                "optional": false
+              }
+            ],
+            "returnType": "void",
+            "complexity": 2,
+            "isAsync": true,
+            "hasSideEffects": false,
+            "issues": []
+          },
+          {
+            "name": "session",
+            "file": "src/lib/auth.ts",
+            "startLine": 70,
+            "endLine": 76,
+            "params": [
+              {
+                "name": "{ session, token }",
+                "type": "any",
+                "optional": false
+              }
+            ],
+            "returnType": "void",
+            "complexity": 2,
+            "isAsync": true,
+            "hasSideEffects": false,
+            "issues": []
+          }
+        ]
+      }
+    ],
+    [
+      "src/app/api/auth/[...nextauth]/route.ts",
+      {
+        "path": "src/app/api/auth/[...nextauth]/route.ts",
+        "role": "unknown",
+        "layer": "unknown",
+        "exports": [
+          "GET",
+          "POST"
+        ],
+        "imports": [
+          {
+            "source": "next-auth",
+            "specifiers": [
+              "NextAuth"
+            ],
+            "isTypeOnly": false
+          },
+          {
+            "source": "@/lib/auth",
+            "specifiers": [
+              "authOptions"
+            ],
+            "isTypeOnly": false
+          }
+        ],
+        "complexity": 0,
+        "loc": 4,
+        "functions": []
+      }
+    ],
+    [
+      "src/lib/utils.ts",
+      {
+        "path": "src/lib/utils.ts",
+        "role": "util",
+        "layer": "util",
+        "exports": [
+          "cn",
+          "turkishToLowerCase",
+          "turkishToUpperCase",
+          "normalizeTurkish"
+        ],
+        "imports": [
+          {
+            "source": "clsx",
+            "specifiers": [
+              "ClassValue",
+              "clsx"
+            ],
+            "isTypeOnly": false
+          },
+          {
+            "source": "tailwind-merge",
+            "specifiers": [
+              "twMerge"
+            ],
+            "isTypeOnly": false
+          }
+        ],
+        "complexity": 9,
+        "loc": 35,
+        "functions": [
+          {
+            "name": "cn",
+            "file": "src/lib/utils.ts",
+            "startLine": 4,
+            "endLine": 6,
+            "params": [
+              {
+                "name": "inputs",
+                "type": "ClassValue[]",
+                "optional": false
+              }
+            ],
+            "returnType": "void",
+            "complexity": 1,
+            "isAsync": false,
+            "hasSideEffects": false,
+            "issues": []
+          },
+          {
+            "name": "turkishToLowerCase",
+            "file": "src/lib/utils.ts",
+            "startLine": 12,
+            "endLine": 15,
+            "params": [
+              {
+                "name": "str",
+                "type": "string",
+                "optional": false
+              }
+            ],
+            "returnType": "string",
+            "complexity": 2,
+            "isAsync": false,
+            "hasSideEffects": false,
+            "issues": []
+          },
+          {
+            "name": "turkishToUpperCase",
+            "file": "src/lib/utils.ts",
+            "startLine": 21,
+            "endLine": 24,
+            "params": [
+              {
+                "name": "str",
+                "type": "string",
+                "optional": false
+              }
+            ],
+            "returnType": "string",
+            "complexity": 2,
+            "isAsync": false,
+            "hasSideEffects": false,
+            "issues": []
+          },
+          {
+            "name": "normalizeTurkish",
+            "file": "src/lib/utils.ts",
+            "startLine": 47,
+            "endLine": 54,
+            "params": [
+              {
+                "name": "str",
+                "type": "string",
+                "optional": false
+              }
+            ],
+            "returnType": "string",
+            "complexity": 4,
+            "isAsync": false,
+            "hasSideEffects": false,
+            "issues": []
+          }
+        ]
+      }
+    ],
+    [
+      "src/app/api/firmalar/route.ts",
+      {
+        "path": "src/app/api/firmalar/route.ts",
+        "role": "unknown",
+        "layer": "unknown",
+        "exports": [
+          "GET",
+          "POST"
+        ],
+        "imports": [
+          {
+            "source": "next/server",
+            "specifiers": [
+              "NextRequest",
+              "NextResponse"
+            ],
+            "isTypeOnly": false
+          },
+          {
+            "source": "next/cache",
+            "specifiers": [
+              "revalidatePath"
+            ],
+            "isTypeOnly": false
+          },
+          {
+            "source": "@/lib/database/prisma",
+            "specifiers": [
+              "prisma"
+            ],
+            "isTypeOnly": false
+          },
+          {
+            "source": "@/lib/utils",
+            "specifiers": [
+              "normalizeTurkish",
+              "turkishToUpperCase"
+            ],
+            "isTypeOnly": false
+          }
+        ],
+        "complexity": 20,
+        "loc": 117,
+        "functions": [
+          {
+            "name": "GET",
+            "file": "src/app/api/firmalar/route.ts",
+            "startLine": 9,
+            "endLine": 95,
+            "params": [
+              {
+                "name": "request",
+                "type": "NextRequest",
+                "optional": false
+              }
+            ],
+            "returnType": "void",
+            "complexity": 14,
+            "isAsync": true,
+            "hasSideEffects": false,
+            "issues": []
+          },
+          {
+            "name": "POST",
+            "file": "src/app/api/firmalar/route.ts",
+            "startLine": 97,
+            "endLine": 129,
+            "params": [
+              {
+                "name": "request",
+                "type": "NextRequest",
+                "optional": false
+              }
+            ],
+            "returnType": "void",
+            "complexity": 6,
+            "isAsync": true,
+            "hasSideEffects": false,
+            "issues": []
+          }
+        ]
+      }
+    ],
+    [
+      "src/app/api/firmalar/[id]/route.ts",
+      {
+        "path": "src/app/api/firmalar/[id]/route.ts",
+        "role": "unknown",
+        "layer": "unknown",
+        "exports": [
+          "GET",
+          "PUT",
+          "PATCH",
+          "DELETE"
+        ],
+        "imports": [
+          {
+            "source": "next/server",
+            "specifiers": [
+              "NextRequest",
+              "NextResponse"
+            ],
+            "isTypeOnly": false
+          },
+          {
+            "source": "next/cache",
+            "specifiers": [
+              "revalidatePath"
+            ],
+            "isTypeOnly": false
+          },
+          {
+            "source": "@/lib/database/prisma",
+            "specifiers": [
+              "prisma"
+            ],
+            "isTypeOnly": false
+          }
+        ],
+        "complexity": 19,
+        "loc": 138,
+        "functions": [
+          {
+            "name": "parseId",
+            "file": "src/app/api/firmalar/[id]/route.ts",
+            "startLine": 5,
+            "endLine": 8,
+            "params": [
+              {
+                "name": "id",
+                "type": "string",
+                "optional": false
+              }
+            ],
+            "returnType": "number | null",
+            "complexity": 2,
+            "isAsync": false,
+            "hasSideEffects": false,
+            "issues": []
+          },
+          {
+            "name": "GET",
+            "file": "src/app/api/firmalar/[id]/route.ts",
+            "startLine": 10,
+            "endLine": 46,
+            "params": [
+              {
+                "name": "request",
+                "type": "NextRequest",
+                "optional": false
+              },
+              {
+                "name": "context",
+                "type": "{ params: Promise<{ id: string }> }",
+                "optional": false
+              }
+            ],
+            "returnType": "void",
+            "complexity": 4,
+            "isAsync": true,
+            "hasSideEffects": false,
+            "issues": []
+          },
+          {
+            "name": "PUT",
+            "file": "src/app/api/firmalar/[id]/route.ts",
+            "startLine": 48,
+            "endLine": 106,
+            "params": [
+              {
+                "name": "request",
+                "type": "NextRequest",
+                "optional": false
+              },
+              {
+                "name": "context",
+                "type": "{ params: Promise<{ id: string }> }",
+                "optional": false
+              }
+            ],
+            "returnType": "void",
+            "complexity": 8,
+            "isAsync": true,
+            "hasSideEffects": false,
+            "issues": []
+          },
+          {
+            "name": "PATCH",
+            "file": "src/app/api/firmalar/[id]/route.ts",
+            "startLine": 108,
+            "endLine": 113,
+            "params": [
+              {
+                "name": "request",
+                "type": "NextRequest",
+                "optional": false
+              },
+              {
+                "name": "context",
+                "type": "{ params: Promise<{ id: string }> }",
+                "optional": false
+              }
+            ],
+            "returnType": "void",
+            "complexity": 1,
+            "isAsync": true,
+            "hasSideEffects": false,
+            "issues": []
+          },
+          {
+            "name": "DELETE",
+            "file": "src/app/api/firmalar/[id]/route.ts",
+            "startLine": 115,
+            "endLine": 157,
+            "params": [
+              {
+                "name": "request",
+                "type": "NextRequest",
+                "optional": false
+              },
+              {
+                "name": "context",
+                "type": "{ params: Promise<{ id: string }> }",
+                "optional": false
+              }
+            ],
+            "returnType": "void",
+            "complexity": 4,
+            "isAsync": true,
+            "hasSideEffects": false,
+            "issues": []
+          }
+        ]
+      }
+    ],
+    [
+      "src/app/api/musteriler/route.ts",
+      {
+        "path": "src/app/api/musteriler/route.ts",
+        "role": "unknown",
+        "layer": "unknown",
+        "exports": [
+          "POST"
+        ],
+        "imports": [
+          {
+            "source": "next/server",
+            "specifiers": [
+              "NextRequest",
+              "NextResponse"
+            ],
+            "isTypeOnly": false
+          },
+          {
+            "source": "@/lib/database/prisma",
+            "specifiers": [
+              "prisma"
+            ],
+            "isTypeOnly": false
+          }
+        ],
+        "complexity": 6,
+        "loc": 23,
+        "functions": [
+          {
+            "name": "POST",
+            "file": "src/app/api/musteriler/route.ts",
+            "startLine": 5,
+            "endLine": 29,
+            "params": [
+              {
+                "name": "req",
+                "type": "NextRequest",
+                "optional": false
+              }
+            ],
+            "returnType": "void",
+            "complexity": 6,
+            "isAsync": true,
+            "hasSideEffects": false,
+            "issues": []
+          }
+        ]
+      }
+    ],
+    [
+      "src/app/api/musteriler/[id]/route.ts",
+      {
+        "path": "src/app/api/musteriler/[id]/route.ts",
+        "role": "unknown",
+        "layer": "unknown",
+        "exports": [
+          "PUT",
+          "DELETE"
+        ],
+        "imports": [
+          {
+            "source": "next/server",
+            "specifiers": [
+              "NextRequest",
+              "NextResponse"
+            ],
+            "isTypeOnly": false
+          },
+          {
+            "source": "@/lib/database/prisma",
+            "specifiers": [
+              "prisma"
+            ],
+            "isTypeOnly": false
+          }
+        ],
+        "complexity": 4,
+        "loc": 39,
+        "functions": [
+          {
+            "name": "PUT",
+            "file": "src/app/api/musteriler/[id]/route.ts",
+            "startLine": 5,
+            "endLine": 28,
+            "params": [
+              {
+                "name": "req",
+                "type": "NextRequest",
+                "optional": false
+              },
+              {
+                "name": "{ params }",
+                "type": "{ params: Promise<{ id: string }> }",
+                "optional": false
+              }
+            ],
+            "returnType": "void",
+            "complexity": 2,
+            "isAsync": true,
+            "hasSideEffects": false,
+            "issues": []
+          },
+          {
+            "name": "DELETE",
+            "file": "src/app/api/musteriler/[id]/route.ts",
+            "startLine": 31,
+            "endLine": 45,
+            "params": [
+              {
+                "name": "req",
+                "type": "NextRequest",
+                "optional": false
+              },
+              {
+                "name": "{ params }",
+                "type": "{ params: Promise<{ id: string }> }",
+                "optional": false
+              }
+            ],
+            "returnType": "void",
+            "complexity": 2,
+            "isAsync": true,
+            "hasSideEffects": false,
+            "issues": []
+          }
+        ]
+      }
+    ],
+    [
+      "src/contexts/theme-context.ts",
+      {
+        "path": "src/contexts/theme-context.ts",
+        "role": "unknown",
+        "layer": "unknown",
+        "exports": [
+          "ThemeProviderState",
+          "ThemeProviderContext"
+        ],
+        "imports": [
+          {
+            "source": "react",
+            "specifiers": [
+              "React"
+            ],
+            "isTypeOnly": false
+          }
+        ],
+        "complexity": 0,
+        "loc": 11,
+        "functions": []
+      }
+    ],
+    [
+      "src/hooks/use-theme.ts",
+      {
+        "path": "src/hooks/use-theme.ts",
+        "role": "unknown",
+        "layer": "unknown",
+        "exports": [
+          "useTheme"
+        ],
+        "imports": [
+          {
+            "source": "react",
+            "specifiers": [
+              "React"
+            ],
+            "isTypeOnly": false
+          },
+          {
+            "source": "@/contexts/theme-context",
+            "specifiers": [
+              "ThemeProviderContext"
+            ],
+            "isTypeOnly": false
+          }
+        ],
+        "complexity": 2,
+        "loc": 8,
+        "functions": [
+          {
+            "name": "useTheme",
+            "file": "src/hooks/use-theme.ts",
+            "startLine": 4,
+            "endLine": 11,
+            "params": [],
+            "returnType": "void",
+            "complexity": 2,
+            "isAsync": false,
+            "hasSideEffects": false,
+            "issues": []
+          }
+        ]
+      }
+    ],
+    [
+      "src/types/theme-customizer.ts",
+      {
+        "path": "src/types/theme-customizer.ts",
+        "role": "type",
+        "layer": "unknown",
+        "exports": [
+          "ThemePreset",
+          "ColorTheme",
+          "SidebarVariant",
+          "SidebarCollapsibleOption",
+          "SidebarSideOption",
+          "RadiusOption",
+          "BrandColor",
+          "ImportedTheme"
+        ],
+        "imports": [],
+        "complexity": 0,
+        "loc": 38,
+        "functions": []
+      }
+    ],
+    [
+      "src/config/theme-customizer-constants.ts",
+      {
+        "path": "src/config/theme-customizer-constants.ts",
+        "role": "config",
+        "layer": "unknown",
+        "exports": [
+          "radiusOptions",
+          "sidebarVariants",
+          "sidebarCollapsibleOptions",
+          "sidebarSideOptions",
+          "baseColors"
+        ],
+        "imports": [
+          {
+            "source": "@/types/theme-customizer",
+            "specifiers": [
+              "SidebarVariant",
+              "SidebarCollapsibleOption",
+              "SidebarSideOption",
+              "RadiusOption",
+              "BrandColor"
+            ],
+            "isTypeOnly": true
+          }
+        ],
+        "complexity": 0,
+        "loc": 38,
+        "functions": []
+      }
+    ],
+    [
+      "src/types/theme.ts",
+      {
+        "path": "src/types/theme.ts",
+        "role": "type",
+        "layer": "unknown",
+        "exports": [
+          "ThemeStyleProps",
+          "ThemeStyles",
+          "ThemePreset"
+        ],
+        "imports": [],
+        "complexity": 0,
+        "loc": 56,
+        "functions": []
+      }
+    ],
+    [
+      "src/utils/shadcn-ui-theme-presets.ts",
+      {
+        "path": "src/utils/shadcn-ui-theme-presets.ts",
+        "role": "util",
+        "layer": "util",
+        "exports": [
+          "shadcnThemePresets"
+        ],
+        "imports": [
+          {
+            "source": "../types/theme",
+            "specifiers": [
+              "ThemePreset"
+            ],
+            "isTypeOnly": true
+          }
+        ],
+        "complexity": 0,
+        "loc": 696,
+        "functions": []
+      }
+    ],
+    [
+      "src/utils/tweakcn-theme-presets.ts",
+      {
+        "path": "src/utils/tweakcn-theme-presets.ts",
+        "role": "util",
+        "layer": "util",
+        "exports": [
+          "tweakcnPresets"
+        ],
+        "imports": [
+          {
+            "source": "../types/theme",
+            "specifiers": [
+              "ThemePreset"
+            ],
+            "isTypeOnly": true
+          }
+        ],
+        "complexity": 0,
+        "loc": 3390,
+        "functions": []
+      }
+    ],
+    [
+      "src/config/theme-data.ts",
+      {
+        "path": "src/config/theme-data.ts",
+        "role": "config",
+        "layer": "unknown",
+        "exports": [
+          "tweakcnThemes",
+          "colorThemes"
+        ],
+        "imports": [
+          {
+            "source": "@/utils/shadcn-ui-theme-presets",
+            "specifiers": [
+              "shadcnThemePresets"
+            ],
+            "isTypeOnly": false
+          },
+          {
+            "source": "@/utils/tweakcn-theme-presets",
+            "specifiers": [
+              "tweakcnPresets"
+            ],
+            "isTypeOnly": false
+          },
+          {
+            "source": "@/types/theme-customizer",
+            "specifiers": [
+              "ColorTheme"
+            ],
+            "isTypeOnly": true
+          }
+        ],
+        "complexity": 0,
+        "loc": 13,
+        "functions": []
+      }
+    ],
+    [
+      "src/hooks/use-theme-manager.ts",
+      {
+        "path": "src/hooks/use-theme-manager.ts",
+        "role": "unknown",
+        "layer": "unknown",
+        "exports": [
+          "useThemeManager"
+        ],
+        "imports": [
+          {
+            "source": "react",
+            "specifiers": [
+              "React"
+            ],
+            "isTypeOnly": false
+          },
+          {
+            "source": "@/hooks/use-theme",
+            "specifiers": [
+              "useTheme"
+            ],
+            "isTypeOnly": false
+          },
+          {
+            "source": "@/config/theme-customizer-constants",
+            "specifiers": [
+              "baseColors"
+            ],
+            "isTypeOnly": false
+          },
+          {
+            "source": "@/config/theme-data",
+            "specifiers": [
+              "colorThemes"
+            ],
+            "isTypeOnly": false
+          },
+          {
+            "source": "@/types/theme-customizer",
+            "specifiers": [
+              "ThemePreset",
+              "ImportedTheme"
+            ],
+            "isTypeOnly": true
+          }
+        ],
+        "complexity": 14,
+        "loc": 108,
+        "functions": [
+          {
+            "name": "useThemeManager",
+            "file": "src/hooks/use-theme-manager.ts",
+            "startLine": 9,
+            "endLine": 151,
+            "params": [],
+            "returnType": "void",
+            "complexity": 12,
+            "isAsync": false,
+            "hasSideEffects": false,
+            "issues": []
+          },
+          {
+            "name": "applyRadius",
+            "file": "src/hooks/use-theme-manager.ts",
+            "startLine": 129,
+            "endLine": 131,
+            "params": [
+              {
+                "name": "radius",
+                "type": "string",
+                "optional": false
+              }
+            ],
+            "returnType": "void",
+            "complexity": 1,
+            "isAsync": false,
+            "hasSideEffects": false,
+            "issues": []
+          },
+          {
+            "name": "handleColorChange",
+            "file": "src/hooks/use-theme-manager.ts",
+            "startLine": 133,
+            "endLine": 135,
+            "params": [
+              {
+                "name": "cssVar",
+                "type": "string",
+                "optional": false
+              },
+              {
+                "name": "value",
+                "type": "string",
+                "optional": false
+              }
+            ],
+            "returnType": "void",
+            "complexity": 1,
+            "isAsync": false,
+            "hasSideEffects": false,
+            "issues": []
+          }
+        ]
+      }
+    ],
+    [
+      "src/hooks/use-circular-transition.ts",
+      {
+        "path": "src/hooks/use-circular-transition.ts",
+        "role": "unknown",
+        "layer": "unknown",
+        "exports": [
+          "useCircularTransition"
+        ],
+        "imports": [
+          {
+            "source": "react",
+            "specifiers": [
+              "useRef",
+              "useCallback"
+            ],
+            "isTypeOnly": false
+          },
+          {
+            "source": "@/hooks/use-theme",
+            "specifiers": [
+              "useTheme"
+            ],
+            "isTypeOnly": false
+          }
+        ],
+        "complexity": 4,
+        "loc": 50,
+        "functions": [
+          {
+            "name": "useCircularTransition",
+            "file": "src/hooks/use-circular-transition.ts",
+            "startLine": 12,
+            "endLine": 68,
+            "params": [],
+            "returnType": "CircularTransitionHook",
+            "complexity": 4,
+            "isAsync": false,
+            "hasSideEffects": false,
+            "issues": []
+          }
+        ]
+      }
+    ],
+    [
+      "src/hooks/use-mobile.ts",
+      {
+        "path": "src/hooks/use-mobile.ts",
+        "role": "unknown",
+        "layer": "unknown",
+        "exports": [
+          "useIsMobile"
+        ],
+        "imports": [
+          {
+            "source": "react",
+            "specifiers": [
+              "React"
+            ],
+            "isTypeOnly": false
+          }
+        ],
+        "complexity": 8,
+        "loc": 21,
+        "functions": [
+          {
+            "name": "useIsMobile",
+            "file": "src/hooks/use-mobile.ts",
+            "startLine": 5,
+            "endLine": 27,
+            "params": [],
+            "returnType": "void",
+            "complexity": 6,
+            "isAsync": false,
+            "hasSideEffects": false,
+            "issues": []
+          },
+          {
+            "name": "onChange",
+            "file": "src/hooks/use-mobile.ts",
+            "startLine": 10,
+            "endLine": 12,
+            "params": [],
+            "returnType": "void",
+            "complexity": 2,
+            "isAsync": false,
+            "hasSideEffects": false,
+            "issues": []
+          }
+        ]
+      }
+    ],
+    [
+      "src/components/dynamic-imports.ts",
+      {
+        "path": "src/components/dynamic-imports.ts",
+        "role": "unknown",
+        "layer": "unknown",
+        "exports": [
+          "DynamicThemeCustomizer",
+          "DynamicColorPicker"
+        ],
+        "imports": [
+          {
+            "source": "next/dynamic",
+            "specifiers": [
+              "dynamic"
+            ],
+            "isTypeOnly": false
+          },
+          {
+            "source": "react",
+            "specifiers": [
+              "React"
+            ],
+            "isTypeOnly": false
+          }
+        ],
+        "complexity": 0,
+        "loc": 10,
+        "functions": []
+      }
+    ],
+    [
+      "src/hooks/use-fullscreen.ts",
+      {
+        "path": "src/hooks/use-fullscreen.ts",
+        "role": "unknown",
+        "layer": "unknown",
+        "exports": [
+          "useFullscreen"
+        ],
+        "imports": [
+          {
+            "source": "react",
+            "specifiers": [
+              "useState",
+              "useEffect"
+            ],
+            "isTypeOnly": false
+          }
+        ],
+        "complexity": 11,
+        "loc": 38,
+        "functions": [
+          {
+            "name": "useFullscreen",
+            "file": "src/hooks/use-fullscreen.ts",
+            "startLine": 5,
+            "endLine": 49,
+            "params": [],
+            "returnType": "void",
+            "complexity": 4,
+            "isAsync": false,
+            "hasSideEffects": false,
+            "issues": []
+          },
+          {
+            "name": "handleFullscreenChange",
+            "file": "src/hooks/use-fullscreen.ts",
+            "startLine": 9,
+            "endLine": 11,
+            "params": [],
+            "returnType": "void",
+            "complexity": 1,
+            "isAsync": false,
+            "hasSideEffects": false,
+            "issues": []
+          },
+          {
+            "name": "enterFullscreen",
+            "file": "src/hooks/use-fullscreen.ts",
+            "startLine": 23,
+            "endLine": 27,
+            "params": [],
+            "returnType": "void",
+            "complexity": 2,
+            "isAsync": false,
+            "hasSideEffects": false,
+            "issues": []
+          },
+          {
+            "name": "exitFullscreen",
+            "file": "src/hooks/use-fullscreen.ts",
+            "startLine": 29,
+            "endLine": 33,
+            "params": [],
+            "returnType": "void",
+            "complexity": 2,
+            "isAsync": false,
+            "hasSideEffects": false,
+            "issues": []
+          },
+          {
+            "name": "toggleFullscreen",
+            "file": "src/hooks/use-fullscreen.ts",
+            "startLine": 35,
+            "endLine": 41,
+            "params": [],
+            "returnType": "void",
+            "complexity": 2,
+            "isAsync": false,
+            "hasSideEffects": false,
+            "issues": []
+          }
+        ]
+      }
+    ],
+    [
+      "src/hooks/use-sidebar-config.ts",
+      {
+        "path": "src/hooks/use-sidebar-config.ts",
+        "role": "unknown",
+        "layer": "unknown",
+        "exports": [
+          "useSidebarConfig"
+        ],
+        "imports": [
+          {
+            "source": "react",
+            "specifiers": [
+              "React"
+            ],
+            "isTypeOnly": false
+          },
+          {
+            "source": "@/contexts/sidebar-context",
+            "specifiers": [
+              "SidebarContext",
+              "SidebarContextValue"
+            ],
+            "isTypeOnly": false
+          }
+        ],
+        "complexity": 2,
+        "loc": 9,
+        "functions": [
+          {
+            "name": "useSidebarConfig",
+            "file": "src/hooks/use-sidebar-config.ts",
+            "startLine": 4,
+            "endLine": 10,
+            "params": [],
+            "returnType": "SidebarContextValue",
+            "complexity": 2,
+            "isAsync": false,
+            "hasSideEffects": false,
+            "issues": []
+          }
+        ]
+      }
+    ],
+    [
+      "src/lib/fonts.ts",
+      {
+        "path": "src/lib/fonts.ts",
+        "role": "unknown",
+        "layer": "unknown",
+        "exports": [
+          "inter"
+        ],
+        "imports": [
+          {
+            "source": "next/font/google",
+            "specifiers": [
+              "Inter"
+            ],
+            "isTypeOnly": false
+          }
+        ],
+        "complexity": 0,
+        "loc": 6,
+        "functions": []
+      }
+    ],
+    [
+      "src/lib/notifications.ts",
+      {
+        "path": "src/lib/notifications.ts",
+        "role": "unknown",
+        "layer": "unknown",
+        "exports": [
+          "NotificationDescription",
+          "PromiseMessages",
+          "notify"
+        ],
+        "imports": [
+          {
+            "source": "sonner",
+            "specifiers": [
+              "toast"
+            ],
+            "isTypeOnly": false
+          }
+        ],
+        "complexity": 4,
+        "loc": 44,
+        "functions": [
+          {
+            "name": "success",
+            "file": "src/lib/notifications.ts",
+            "startLine": 38,
+            "endLine": 43,
+            "params": [
+              {
+                "name": "title",
+                "type": "string",
+                "optional": false
+              },
+              {
+                "name": "description",
+                "type": "NotificationDescription",
+                "optional": true
+              }
+            ],
+            "returnType": "void",
+            "complexity": 1,
+            "isAsync": false,
+            "hasSideEffects": false,
+            "issues": []
+          },
+          {
+            "name": "error",
+            "file": "src/lib/notifications.ts",
+            "startLine": 45,
+            "endLine": 50,
+            "params": [
+              {
+                "name": "title",
+                "type": "string",
+                "optional": false
+              },
+              {
+                "name": "description",
+                "type": "NotificationDescription",
+                "optional": true
+              }
+            ],
+            "returnType": "void",
+            "complexity": 1,
+            "isAsync": false,
+            "hasSideEffects": false,
+            "issues": []
+          },
+          {
+            "name": "promise",
+            "file": "src/lib/notifications.ts",
+            "startLine": 58,
+            "endLine": 68,
+            "params": [
+              {
+                "name": "promise",
+                "type": "Promise<T> | (() => Promise<T>)",
+                "optional": false
+              },
+              {
+                "name": "messages",
+                "type": "PromiseMessages",
+                "optional": false
+              }
+            ],
+            "returnType": "Promise<T>",
+            "complexity": 2,
+            "isAsync": false,
+            "hasSideEffects": false,
+            "issues": []
+          }
+        ]
+      }
+    ],
+    [
+      "src/lib/data/cities.ts",
+      {
+        "path": "src/lib/data/cities.ts",
+        "role": "unknown",
+        "layer": "unknown",
+        "exports": [
+          "cityList",
+          "getDistrictsByCity"
+        ],
+        "imports": [],
+        "complexity": 15,
+        "loc": 56,
+        "functions": [
+          {
+            "name": "extractTableData",
+            "file": "src/lib/data/cities.ts",
+            "startLine": 18,
+            "endLine": 32,
+            "params": [
+              {
+                "name": "arr",
+                "type": "unknown[]",
+                "optional": false
+              },
+              {
+                "name": "tableName",
+                "type": "string",
+                "optional": false
+              }
+            ],
+            "returnType": "T[]",
+            "complexity": 11,
+            "isAsync": false,
+            "hasSideEffects": false,
+            "issues": []
+          },
+          {
+            "name": "getDistrictsByCity",
+            "file": "src/lib/data/cities.ts",
+            "startLine": 69,
+            "endLine": 76,
+            "params": [
+              {
+                "name": "cityName",
+                "type": "string",
+                "optional": false
+              }
+            ],
+            "returnType": "string[]",
+            "complexity": 4,
+            "isAsync": false,
+            "hasSideEffects": false,
+            "issues": []
+          }
+        ]
+      }
+    ],
+    [
+      "src/lib/services/musteri-service.ts",
+      {
+        "path": "src/lib/services/musteri-service.ts",
+        "role": "service",
+        "layer": "service",
+        "exports": [
+          "Musteri",
+          "MusteriService",
+          "musteriService"
+        ],
+        "imports": [
+          {
+            "source": "./base-api-service",
+            "specifiers": [
+              "BaseApiService",
+              "ApiResponse"
+            ],
+            "isTypeOnly": false
+          }
+        ],
+        "complexity": 3,
+        "loc": 24,
+        "functions": [
+          {
+            "name": "createMusteri",
+            "file": "src/lib/services/musteri-service.ts",
+            "startLine": 22,
+            "endLine": 24,
+            "params": [
+              {
+                "name": "data",
+                "type": "Partial<Musteri>",
+                "optional": false
+              }
+            ],
+            "returnType": "Promise<ApiResponse<Musteri>>",
+            "complexity": 1,
+            "isAsync": true,
+            "hasSideEffects": false,
+            "issues": []
+          },
+          {
+            "name": "updateMusteri",
+            "file": "src/lib/services/musteri-service.ts",
+            "startLine": 27,
+            "endLine": 29,
+            "params": [
+              {
+                "name": "id",
+                "type": "number",
+                "optional": false
+              },
+              {
+                "name": "data",
+                "type": "Partial<Musteri>",
+                "optional": false
+              }
+            ],
+            "returnType": "Promise<ApiResponse<Musteri>>",
+            "complexity": 1,
+            "isAsync": true,
+            "hasSideEffects": false,
+            "issues": []
+          },
+          {
+            "name": "deleteMusteri",
+            "file": "src/lib/services/musteri-service.ts",
+            "startLine": 32,
+            "endLine": 34,
+            "params": [
+              {
+                "name": "id",
+                "type": "number",
+                "optional": false
+              }
+            ],
+            "returnType": "Promise<ApiResponse<{ message: string }>>",
+            "complexity": 1,
+            "isAsync": true,
+            "hasSideEffects": false,
+            "issues": []
+          }
+        ]
+      }
+    ],
+    [
+      "src/lib/validation/schemas/firma-schema.ts",
+      {
+        "path": "src/lib/validation/schemas/firma-schema.ts",
+        "role": "unknown",
+        "layer": "unknown",
+        "exports": [
+          "musteriSchema",
+          "musteriCreateFormSchema",
+          "musteriUpdateFormSchema",
+          "MusteriCreateFormData",
+          "MusteriUpdateFormData",
+          "firmaSchema",
+          "FirmaFormData",
+          "MusteriFormData",
+          "firmaCreateSchema",
+          "firmaUpdateSchema",
+          "FirmaCreateFormData",
+          "FirmaUpdateFormData"
+        ],
+        "imports": [
+          {
+            "source": "zod",
+            "specifiers": [
+              "z"
+            ],
+            "isTypeOnly": false
+          }
+        ],
+        "complexity": 0,
+        "loc": 59,
+        "functions": []
+      }
+    ]
+  ],
+  "symbols": [
+    [
+      "src/middleware.ts:middleware",
+      {
+        "name": "middleware",
+        "kind": "variable",
+        "file": "src/middleware.ts",
+        "usedBy": [],
+        "dependsOn": [],
+        "isPublicAPI": false
+      }
+    ],
+    [
+      "src/middleware.ts:config",
+      {
+        "name": "config",
+        "kind": "variable",
+        "file": "src/middleware.ts",
+        "usedBy": [],
+        "dependsOn": [],
+        "isPublicAPI": false
+      }
+    ],
+    [
+      "src/app/(dashboard)/calendar/types.ts:CalendarEvent",
+      {
+        "name": "CalendarEvent",
+        "kind": "variable",
+        "file": "src/app/(dashboard)/calendar/types.ts",
+        "usedBy": [
+          "src/app/(dashboard)/calendar/data.ts",
+          "src/app/(dashboard)/calendar/use-calendar.ts"
+        ],
+        "dependsOn": [],
+        "isPublicAPI": false
+      }
+    ],
+    [
+      "src/app/(dashboard)/calendar/types.ts:Calendar",
+      {
+        "name": "Calendar",
+        "kind": "variable",
+        "file": "src/app/(dashboard)/calendar/types.ts",
+        "usedBy": [
+          "src/app/(dashboard)/calendar/data.ts"
+        ],
+        "dependsOn": [],
+        "isPublicAPI": false
+      }
+    ],
+    [
+      "src/app/(dashboard)/calendar/data.ts:events",
+      {
+        "name": "events",
+        "kind": "variable",
+        "file": "src/app/(dashboard)/calendar/data.ts",
+        "usedBy": [],
+        "dependsOn": [],
+        "isPublicAPI": false
+      }
+    ],
+    [
+      "src/app/(dashboard)/calendar/data.ts:eventDates",
+      {
+        "name": "eventDates",
+        "kind": "variable",
+        "file": "src/app/(dashboard)/calendar/data.ts",
+        "usedBy": [],
+        "dependsOn": [],
+        "isPublicAPI": false
+      }
+    ],
+    [
+      "src/app/(dashboard)/calendar/data.ts:calendars",
+      {
+        "name": "calendars",
+        "kind": "variable",
+        "file": "src/app/(dashboard)/calendar/data.ts",
+        "usedBy": [],
+        "dependsOn": [],
+        "isPublicAPI": false
+      }
+    ],
+    [
+      "src/app/(dashboard)/calendar/data.ts:eventsData",
+      {
+        "name": "eventsData",
+        "kind": "variable",
+        "file": "src/app/(dashboard)/calendar/data.ts",
+        "usedBy": [],
+        "dependsOn": [],
+        "isPublicAPI": false
+      }
+    ],
+    [
+      "src/app/(dashboard)/calendar/data.ts:eventDatesData",
+      {
+        "name": "eventDatesData",
+        "kind": "variable",
+        "file": "src/app/(dashboard)/calendar/data.ts",
+        "usedBy": [],
+        "dependsOn": [],
+        "isPublicAPI": false
+      }
+    ],
+    [
+      "src/app/(dashboard)/calendar/data.ts:calendarsData",
+      {
+        "name": "calendarsData",
+        "kind": "variable",
+        "file": "src/app/(dashboard)/calendar/data.ts",
+        "usedBy": [],
+        "dependsOn": [],
+        "isPublicAPI": false
+      }
+    ],
+    [
+      "src/app/(dashboard)/calendar/use-calendar.ts:UseCalendarState",
+      {
+        "name": "UseCalendarState",
+        "kind": "variable",
+        "file": "src/app/(dashboard)/calendar/use-calendar.ts",
+        "usedBy": [],
+        "dependsOn": [],
+        "isPublicAPI": false
+      }
+    ],
+    [
+      "src/app/(dashboard)/calendar/use-calendar.ts:UseCalendarActions",
+      {
+        "name": "UseCalendarActions",
+        "kind": "variable",
+        "file": "src/app/(dashboard)/calendar/use-calendar.ts",
+        "usedBy": [],
+        "dependsOn": [],
+        "isPublicAPI": false
+      }
+    ],
+    [
+      "src/app/(dashboard)/calendar/use-calendar.ts:UseCalendarReturn",
+      {
+        "name": "UseCalendarReturn",
+        "kind": "variable",
+        "file": "src/app/(dashboard)/calendar/use-calendar.ts",
+        "usedBy": [],
+        "dependsOn": [],
+        "isPublicAPI": false
+      }
+    ],
+    [
+      "src/app/(dashboard)/calendar/use-calendar.ts:useCalendar",
+      {
+        "name": "useCalendar",
+        "kind": "variable",
+        "file": "src/app/(dashboard)/calendar/use-calendar.ts",
+        "usedBy": [],
+        "dependsOn": [],
+        "isPublicAPI": false
+      }
+    ],
+    [
+      "src/app/(dashboard)/chat/use-chat.ts:User",
+      {
+        "name": "User",
+        "kind": "variable",
+        "file": "src/app/(dashboard)/chat/use-chat.ts",
+        "usedBy": [],
+        "dependsOn": [],
+        "isPublicAPI": false
+      }
+    ],
+    [
+      "src/app/(dashboard)/chat/use-chat.ts:Message",
+      {
+        "name": "Message",
+        "kind": "variable",
+        "file": "src/app/(dashboard)/chat/use-chat.ts",
+        "usedBy": [],
+        "dependsOn": [],
+        "isPublicAPI": false
+      }
+    ],
+    [
+      "src/app/(dashboard)/chat/use-chat.ts:Conversation",
+      {
+        "name": "Conversation",
+        "kind": "variable",
+        "file": "src/app/(dashboard)/chat/use-chat.ts",
+        "usedBy": [],
+        "dependsOn": [],
+        "isPublicAPI": false
+      }
+    ],
+    [
+      "src/app/(dashboard)/chat/use-chat.ts:useChat",
+      {
+        "name": "useChat",
+        "kind": "variable",
+        "file": "src/app/(dashboard)/chat/use-chat.ts",
+        "usedBy": [],
+        "dependsOn": [],
+        "isPublicAPI": false
+      }
+    ],
+    [
+      "src/app/(dashboard)/dashboard/schemas/task-schema.ts:schema",
+      {
+        "name": "schema",
+        "kind": "variable",
+        "file": "src/app/(dashboard)/dashboard/schemas/task-schema.ts",
+        "usedBy": [],
+        "dependsOn": [],
+        "isPublicAPI": false
+      }
+    ],
+    [
+      "src/app/(dashboard)/dashboard/schemas/task-schema.ts:Task",
+      {
+        "name": "Task",
+        "kind": "variable",
+        "file": "src/app/(dashboard)/dashboard/schemas/task-schema.ts",
+        "usedBy": [],
+        "dependsOn": [],
+        "isPublicAPI": false
+      }
+    ],
+    [
+      "src/app/(dashboard)/firmalar/[id]/schemas/task-schema.ts:schema",
+      {
+        "name": "schema",
+        "kind": "variable",
+        "file": "src/app/(dashboard)/firmalar/[id]/schemas/task-schema.ts",
+        "usedBy": [],
+        "dependsOn": [],
+        "isPublicAPI": false
+      }
+    ],
+    [
+      "src/app/(dashboard)/firmalar/[id]/schemas/task-schema.ts:Task",
+      {
+        "name": "Task",
+        "kind": "variable",
+        "file": "src/app/(dashboard)/firmalar/[id]/schemas/task-schema.ts",
+        "usedBy": [],
+        "dependsOn": [],
+        "isPublicAPI": false
+      }
+    ],
+    [
+      "src/lib/services/base-api-service.ts:ApiResponse",
+      {
+        "name": "ApiResponse",
+        "kind": "variable",
+        "file": "src/lib/services/base-api-service.ts",
+        "usedBy": [
+          "src/lib/services/firma-service.ts",
+          "src/lib/services/musteri-service.ts"
+        ],
+        "dependsOn": [],
+        "isPublicAPI": false
+      }
+    ],
+    [
+      "src/lib/services/base-api-service.ts:BaseApiService",
+      {
+        "name": "BaseApiService",
+        "kind": "variable",
+        "file": "src/lib/services/base-api-service.ts",
+        "usedBy": [
+          "src/lib/services/firma-service.ts",
+          "src/lib/services/musteri-service.ts"
+        ],
+        "dependsOn": [],
+        "isPublicAPI": false
+      }
+    ],
+    [
+      "src/lib/services/firma-service.ts:Musteri",
+      {
+        "name": "Musteri",
+        "kind": "variable",
+        "file": "src/lib/services/firma-service.ts",
+        "usedBy": [],
+        "dependsOn": [],
+        "isPublicAPI": false
+      }
+    ],
+    [
+      "src/lib/services/firma-service.ts:Firma",
+      {
+        "name": "Firma",
+        "kind": "variable",
+        "file": "src/lib/services/firma-service.ts",
+        "usedBy": [],
+        "dependsOn": [],
+        "isPublicAPI": false
+      }
+    ],
+    [
+      "src/lib/services/firma-service.ts:GetFirmalarResult",
+      {
+        "name": "GetFirmalarResult",
+        "kind": "variable",
+        "file": "src/lib/services/firma-service.ts",
+        "usedBy": [],
+        "dependsOn": [],
+        "isPublicAPI": false
+      }
+    ],
+    [
+      "src/lib/services/firma-service.ts:GetFirmalarParams",
+      {
+        "name": "GetFirmalarParams",
+        "kind": "variable",
+        "file": "src/lib/services/firma-service.ts",
+        "usedBy": [],
+        "dependsOn": [],
+        "isPublicAPI": false
+      }
+    ],
+    [
+      "src/lib/services/firma-service.ts:FirmaService",
+      {
+        "name": "FirmaService",
+        "kind": "variable",
+        "file": "src/lib/services/firma-service.ts",
+        "usedBy": [],
+        "dependsOn": [],
+        "isPublicAPI": false
+      }
+    ],
+    [
+      "src/lib/services/firma-service.ts:firmaService",
+      {
+        "name": "firmaService",
+        "kind": "variable",
+        "file": "src/lib/services/firma-service.ts",
+        "usedBy": [],
+        "dependsOn": [],
+        "isPublicAPI": false
+      }
+    ],
+    [
+      "src/app/(dashboard)/firmalar/data/schema.ts:Firma",
+      {
+        "name": "Firma",
+        "kind": "variable",
+        "file": "src/app/(dashboard)/firmalar/data/schema.ts",
+        "usedBy": [],
+        "dependsOn": [],
+        "isPublicAPI": false
+      }
+    ],
+    [
+      "src/app/(dashboard)/firmalar/data/schema.ts:Musteri",
+      {
+        "name": "Musteri",
+        "kind": "variable",
+        "file": "src/app/(dashboard)/firmalar/data/schema.ts",
+        "usedBy": [],
+        "dependsOn": [],
+        "isPublicAPI": false
+      }
+    ],
+    [
+      "src/app/(dashboard)/mail/use-mail.ts:useMail",
+      {
+        "name": "useMail",
+        "kind": "variable",
+        "file": "src/app/(dashboard)/mail/use-mail.ts",
+        "usedBy": [],
+        "dependsOn": [],
+        "isPublicAPI": false
+      }
+    ],
+    [
+      "src/app/(dashboard)/tasks/data/schema.ts:taskSchema",
+      {
+        "name": "taskSchema",
+        "kind": "variable",
+        "file": "src/app/(dashboard)/tasks/data/schema.ts",
+        "usedBy": [],
+        "dependsOn": [],
+        "isPublicAPI": false
+      }
+    ],
+    [
+      "src/app/(dashboard)/tasks/data/schema.ts:Task",
+      {
+        "name": "Task",
+        "kind": "variable",
+        "file": "src/app/(dashboard)/tasks/data/schema.ts",
+        "usedBy": [],
+        "dependsOn": [],
+        "isPublicAPI": false
+      }
+    ],
+    [
+      "src/lib/database/prisma.ts:prisma",
+      {
+        "name": "prisma",
+        "kind": "variable",
+        "file": "src/lib/database/prisma.ts",
+        "usedBy": [],
+        "dependsOn": [],
+        "isPublicAPI": false
+      }
+    ],
+    [
+      "src/lib/auth.ts:authOptions",
+      {
+        "name": "authOptions",
+        "kind": "variable",
+        "file": "src/lib/auth.ts",
+        "usedBy": [],
+        "dependsOn": [],
+        "isPublicAPI": false
+      }
+    ],
+    [
+      "src/app/api/auth/[...nextauth]/route.ts:GET",
+      {
+        "name": "GET",
+        "kind": "variable",
+        "file": "src/app/api/auth/[...nextauth]/route.ts",
+        "usedBy": [],
+        "dependsOn": [],
+        "isPublicAPI": false
+      }
+    ],
+    [
+      "src/app/api/auth/[...nextauth]/route.ts:POST",
+      {
+        "name": "POST",
+        "kind": "variable",
+        "file": "src/app/api/auth/[...nextauth]/route.ts",
+        "usedBy": [],
+        "dependsOn": [],
+        "isPublicAPI": false
+      }
+    ],
+    [
+      "src/lib/utils.ts:cn",
+      {
+        "name": "cn",
+        "kind": "variable",
+        "file": "src/lib/utils.ts",
+        "usedBy": [],
+        "dependsOn": [],
+        "isPublicAPI": false
+      }
+    ],
+    [
+      "src/lib/utils.ts:turkishToLowerCase",
+      {
+        "name": "turkishToLowerCase",
+        "kind": "variable",
+        "file": "src/lib/utils.ts",
+        "usedBy": [],
+        "dependsOn": [],
+        "isPublicAPI": false
+      }
+    ],
+    [
+      "src/lib/utils.ts:turkishToUpperCase",
+      {
+        "name": "turkishToUpperCase",
+        "kind": "variable",
+        "file": "src/lib/utils.ts",
+        "usedBy": [],
+        "dependsOn": [],
+        "isPublicAPI": false
+      }
+    ],
+    [
+      "src/lib/utils.ts:normalizeTurkish",
+      {
+        "name": "normalizeTurkish",
+        "kind": "variable",
+        "file": "src/lib/utils.ts",
+        "usedBy": [],
+        "dependsOn": [],
+        "isPublicAPI": false
+      }
+    ],
+    [
+      "src/app/api/firmalar/route.ts:GET",
+      {
+        "name": "GET",
+        "kind": "variable",
+        "file": "src/app/api/firmalar/route.ts",
+        "usedBy": [],
+        "dependsOn": [],
+        "isPublicAPI": false
+      }
+    ],
+    [
+      "src/app/api/firmalar/route.ts:POST",
+      {
+        "name": "POST",
+        "kind": "variable",
+        "file": "src/app/api/firmalar/route.ts",
+        "usedBy": [],
+        "dependsOn": [],
+        "isPublicAPI": false
+      }
+    ],
+    [
+      "src/app/api/firmalar/[id]/route.ts:GET",
+      {
+        "name": "GET",
+        "kind": "variable",
+        "file": "src/app/api/firmalar/[id]/route.ts",
+        "usedBy": [],
+        "dependsOn": [],
+        "isPublicAPI": false
+      }
+    ],
+    [
+      "src/app/api/firmalar/[id]/route.ts:PUT",
+      {
+        "name": "PUT",
+        "kind": "variable",
+        "file": "src/app/api/firmalar/[id]/route.ts",
+        "usedBy": [],
+        "dependsOn": [],
+        "isPublicAPI": false
+      }
+    ],
+    [
+      "src/app/api/firmalar/[id]/route.ts:PATCH",
+      {
+        "name": "PATCH",
+        "kind": "variable",
+        "file": "src/app/api/firmalar/[id]/route.ts",
+        "usedBy": [],
+        "dependsOn": [],
+        "isPublicAPI": false
+      }
+    ],
+    [
+      "src/app/api/firmalar/[id]/route.ts:DELETE",
+      {
+        "name": "DELETE",
+        "kind": "variable",
+        "file": "src/app/api/firmalar/[id]/route.ts",
+        "usedBy": [],
+        "dependsOn": [],
+        "isPublicAPI": false
+      }
+    ],
+    [
+      "src/app/api/musteriler/route.ts:POST",
+      {
+        "name": "POST",
+        "kind": "variable",
+        "file": "src/app/api/musteriler/route.ts",
+        "usedBy": [],
+        "dependsOn": [],
+        "isPublicAPI": false
+      }
+    ],
+    [
+      "src/app/api/musteriler/[id]/route.ts:PUT",
+      {
+        "name": "PUT",
+        "kind": "variable",
+        "file": "src/app/api/musteriler/[id]/route.ts",
+        "usedBy": [],
+        "dependsOn": [],
+        "isPublicAPI": false
+      }
+    ],
+    [
+      "src/app/api/musteriler/[id]/route.ts:DELETE",
+      {
+        "name": "DELETE",
+        "kind": "variable",
+        "file": "src/app/api/musteriler/[id]/route.ts",
+        "usedBy": [],
+        "dependsOn": [],
+        "isPublicAPI": false
+      }
+    ],
+    [
+      "src/contexts/theme-context.ts:ThemeProviderState",
+      {
+        "name": "ThemeProviderState",
+        "kind": "variable",
+        "file": "src/contexts/theme-context.ts",
+        "usedBy": [],
+        "dependsOn": [],
+        "isPublicAPI": false
+      }
+    ],
+    [
+      "src/contexts/theme-context.ts:ThemeProviderContext",
+      {
+        "name": "ThemeProviderContext",
+        "kind": "variable",
+        "file": "src/contexts/theme-context.ts",
+        "usedBy": [],
+        "dependsOn": [],
+        "isPublicAPI": false
+      }
+    ],
+    [
+      "src/hooks/use-theme.ts:useTheme",
+      {
+        "name": "useTheme",
+        "kind": "variable",
+        "file": "src/hooks/use-theme.ts",
+        "usedBy": [],
+        "dependsOn": [],
+        "isPublicAPI": false
+      }
+    ],
+    [
+      "src/types/theme-customizer.ts:ThemePreset",
+      {
+        "name": "ThemePreset",
+        "kind": "variable",
+        "file": "src/types/theme-customizer.ts",
+        "usedBy": [],
+        "dependsOn": [],
+        "isPublicAPI": false
+      }
+    ],
+    [
+      "src/types/theme-customizer.ts:ColorTheme",
+      {
+        "name": "ColorTheme",
+        "kind": "variable",
+        "file": "src/types/theme-customizer.ts",
+        "usedBy": [],
+        "dependsOn": [],
+        "isPublicAPI": false
+      }
+    ],
+    [
+      "src/types/theme-customizer.ts:SidebarVariant",
+      {
+        "name": "SidebarVariant",
+        "kind": "variable",
+        "file": "src/types/theme-customizer.ts",
+        "usedBy": [],
+        "dependsOn": [],
+        "isPublicAPI": false
+      }
+    ],
+    [
+      "src/types/theme-customizer.ts:SidebarCollapsibleOption",
+      {
+        "name": "SidebarCollapsibleOption",
+        "kind": "variable",
+        "file": "src/types/theme-customizer.ts",
+        "usedBy": [],
+        "dependsOn": [],
+        "isPublicAPI": false
+      }
+    ],
+    [
+      "src/types/theme-customizer.ts:SidebarSideOption",
+      {
+        "name": "SidebarSideOption",
+        "kind": "variable",
+        "file": "src/types/theme-customizer.ts",
+        "usedBy": [],
+        "dependsOn": [],
+        "isPublicAPI": false
+      }
+    ],
+    [
+      "src/types/theme-customizer.ts:RadiusOption",
+      {
+        "name": "RadiusOption",
+        "kind": "variable",
+        "file": "src/types/theme-customizer.ts",
+        "usedBy": [],
+        "dependsOn": [],
+        "isPublicAPI": false
+      }
+    ],
+    [
+      "src/types/theme-customizer.ts:BrandColor",
+      {
+        "name": "BrandColor",
+        "kind": "variable",
+        "file": "src/types/theme-customizer.ts",
+        "usedBy": [],
+        "dependsOn": [],
+        "isPublicAPI": false
+      }
+    ],
+    [
+      "src/types/theme-customizer.ts:ImportedTheme",
+      {
+        "name": "ImportedTheme",
+        "kind": "variable",
+        "file": "src/types/theme-customizer.ts",
+        "usedBy": [],
+        "dependsOn": [],
+        "isPublicAPI": false
+      }
+    ],
+    [
+      "src/config/theme-customizer-constants.ts:radiusOptions",
+      {
+        "name": "radiusOptions",
+        "kind": "variable",
+        "file": "src/config/theme-customizer-constants.ts",
+        "usedBy": [],
+        "dependsOn": [],
+        "isPublicAPI": false
+      }
+    ],
+    [
+      "src/config/theme-customizer-constants.ts:sidebarVariants",
+      {
+        "name": "sidebarVariants",
+        "kind": "variable",
+        "file": "src/config/theme-customizer-constants.ts",
+        "usedBy": [],
+        "dependsOn": [],
+        "isPublicAPI": false
+      }
+    ],
+    [
+      "src/config/theme-customizer-constants.ts:sidebarCollapsibleOptions",
+      {
+        "name": "sidebarCollapsibleOptions",
+        "kind": "variable",
+        "file": "src/config/theme-customizer-constants.ts",
+        "usedBy": [],
+        "dependsOn": [],
+        "isPublicAPI": false
+      }
+    ],
+    [
+      "src/config/theme-customizer-constants.ts:sidebarSideOptions",
+      {
+        "name": "sidebarSideOptions",
+        "kind": "variable",
+        "file": "src/config/theme-customizer-constants.ts",
+        "usedBy": [],
+        "dependsOn": [],
+        "isPublicAPI": false
+      }
+    ],
+    [
+      "src/config/theme-customizer-constants.ts:baseColors",
+      {
+        "name": "baseColors",
+        "kind": "variable",
+        "file": "src/config/theme-customizer-constants.ts",
+        "usedBy": [],
+        "dependsOn": [],
+        "isPublicAPI": false
+      }
+    ],
+    [
+      "src/types/theme.ts:ThemeStyleProps",
+      {
+        "name": "ThemeStyleProps",
+        "kind": "variable",
+        "file": "src/types/theme.ts",
+        "usedBy": [],
+        "dependsOn": [],
+        "isPublicAPI": false
+      }
+    ],
+    [
+      "src/types/theme.ts:ThemeStyles",
+      {
+        "name": "ThemeStyles",
+        "kind": "variable",
+        "file": "src/types/theme.ts",
+        "usedBy": [],
+        "dependsOn": [],
+        "isPublicAPI": false
+      }
+    ],
+    [
+      "src/types/theme.ts:ThemePreset",
+      {
+        "name": "ThemePreset",
+        "kind": "variable",
+        "file": "src/types/theme.ts",
+        "usedBy": [
+          "src/utils/shadcn-ui-theme-presets.ts",
+          "src/utils/tweakcn-theme-presets.ts"
+        ],
+        "dependsOn": [],
+        "isPublicAPI": false
+      }
+    ],
+    [
+      "src/utils/shadcn-ui-theme-presets.ts:shadcnThemePresets",
+      {
+        "name": "shadcnThemePresets",
+        "kind": "variable",
+        "file": "src/utils/shadcn-ui-theme-presets.ts",
+        "usedBy": [],
+        "dependsOn": [],
+        "isPublicAPI": false
+      }
+    ],
+    [
+      "src/utils/tweakcn-theme-presets.ts:tweakcnPresets",
+      {
+        "name": "tweakcnPresets",
+        "kind": "variable",
+        "file": "src/utils/tweakcn-theme-presets.ts",
+        "usedBy": [],
+        "dependsOn": [],
+        "isPublicAPI": false
+      }
+    ],
+    [
+      "src/config/theme-data.ts:tweakcnThemes",
+      {
+        "name": "tweakcnThemes",
+        "kind": "variable",
+        "file": "src/config/theme-data.ts",
+        "usedBy": [],
+        "dependsOn": [],
+        "isPublicAPI": false
+      }
+    ],
+    [
+      "src/config/theme-data.ts:colorThemes",
+      {
+        "name": "colorThemes",
+        "kind": "variable",
+        "file": "src/config/theme-data.ts",
+        "usedBy": [],
+        "dependsOn": [],
+        "isPublicAPI": false
+      }
+    ],
+    [
+      "src/hooks/use-theme-manager.ts:useThemeManager",
+      {
+        "name": "useThemeManager",
+        "kind": "variable",
+        "file": "src/hooks/use-theme-manager.ts",
+        "usedBy": [],
+        "dependsOn": [],
+        "isPublicAPI": false
+      }
+    ],
+    [
+      "src/hooks/use-circular-transition.ts:useCircularTransition",
+      {
+        "name": "useCircularTransition",
+        "kind": "variable",
+        "file": "src/hooks/use-circular-transition.ts",
+        "usedBy": [],
+        "dependsOn": [],
+        "isPublicAPI": false
+      }
+    ],
+    [
+      "src/hooks/use-mobile.ts:useIsMobile",
+      {
+        "name": "useIsMobile",
+        "kind": "variable",
+        "file": "src/hooks/use-mobile.ts",
+        "usedBy": [],
+        "dependsOn": [],
+        "isPublicAPI": false
+      }
+    ],
+    [
+      "src/components/dynamic-imports.ts:DynamicThemeCustomizer",
+      {
+        "name": "DynamicThemeCustomizer",
+        "kind": "variable",
+        "file": "src/components/dynamic-imports.ts",
+        "usedBy": [],
+        "dependsOn": [],
+        "isPublicAPI": false
+      }
+    ],
+    [
+      "src/components/dynamic-imports.ts:DynamicColorPicker",
+      {
+        "name": "DynamicColorPicker",
+        "kind": "variable",
+        "file": "src/components/dynamic-imports.ts",
+        "usedBy": [],
+        "dependsOn": [],
+        "isPublicAPI": false
+      }
+    ],
+    [
+      "src/hooks/use-fullscreen.ts:useFullscreen",
+      {
+        "name": "useFullscreen",
+        "kind": "variable",
+        "file": "src/hooks/use-fullscreen.ts",
+        "usedBy": [],
+        "dependsOn": [],
+        "isPublicAPI": false
+      }
+    ],
+    [
+      "src/hooks/use-sidebar-config.ts:useSidebarConfig",
+      {
+        "name": "useSidebarConfig",
+        "kind": "variable",
+        "file": "src/hooks/use-sidebar-config.ts",
+        "usedBy": [],
+        "dependsOn": [],
+        "isPublicAPI": false
+      }
+    ],
+    [
+      "src/lib/fonts.ts:inter",
+      {
+        "name": "inter",
+        "kind": "variable",
+        "file": "src/lib/fonts.ts",
+        "usedBy": [],
+        "dependsOn": [],
+        "isPublicAPI": false
+      }
+    ],
+    [
+      "src/lib/notifications.ts:NotificationDescription",
+      {
+        "name": "NotificationDescription",
+        "kind": "variable",
+        "file": "src/lib/notifications.ts",
+        "usedBy": [],
+        "dependsOn": [],
+        "isPublicAPI": false
+      }
+    ],
+    [
+      "src/lib/notifications.ts:PromiseMessages",
+      {
+        "name": "PromiseMessages",
+        "kind": "variable",
+        "file": "src/lib/notifications.ts",
+        "usedBy": [],
+        "dependsOn": [],
+        "isPublicAPI": false
+      }
+    ],
+    [
+      "src/lib/notifications.ts:notify",
+      {
+        "name": "notify",
+        "kind": "variable",
+        "file": "src/lib/notifications.ts",
+        "usedBy": [],
+        "dependsOn": [],
+        "isPublicAPI": false
+      }
+    ],
+    [
+      "src/lib/data/cities.ts:cityList",
+      {
+        "name": "cityList",
+        "kind": "variable",
+        "file": "src/lib/data/cities.ts",
+        "usedBy": [],
+        "dependsOn": [],
+        "isPublicAPI": false
+      }
+    ],
+    [
+      "src/lib/data/cities.ts:getDistrictsByCity",
+      {
+        "name": "getDistrictsByCity",
+        "kind": "variable",
+        "file": "src/lib/data/cities.ts",
+        "usedBy": [],
+        "dependsOn": [],
+        "isPublicAPI": false
+      }
+    ],
+    [
+      "src/lib/services/musteri-service.ts:Musteri",
+      {
+        "name": "Musteri",
+        "kind": "variable",
+        "file": "src/lib/services/musteri-service.ts",
+        "usedBy": [],
+        "dependsOn": [],
+        "isPublicAPI": false
+      }
+    ],
+    [
+      "src/lib/services/musteri-service.ts:MusteriService",
+      {
+        "name": "MusteriService",
+        "kind": "variable",
+        "file": "src/lib/services/musteri-service.ts",
+        "usedBy": [],
+        "dependsOn": [],
+        "isPublicAPI": false
+      }
+    ],
+    [
+      "src/lib/services/musteri-service.ts:musteriService",
+      {
+        "name": "musteriService",
+        "kind": "variable",
+        "file": "src/lib/services/musteri-service.ts",
+        "usedBy": [],
+        "dependsOn": [],
+        "isPublicAPI": false
+      }
+    ],
+    [
+      "src/lib/validation/schemas/firma-schema.ts:musteriSchema",
+      {
+        "name": "musteriSchema",
+        "kind": "variable",
+        "file": "src/lib/validation/schemas/firma-schema.ts",
+        "usedBy": [],
+        "dependsOn": [],
+        "isPublicAPI": false
+      }
+    ],
+    [
+      "src/lib/validation/schemas/firma-schema.ts:musteriCreateFormSchema",
+      {
+        "name": "musteriCreateFormSchema",
+        "kind": "variable",
+        "file": "src/lib/validation/schemas/firma-schema.ts",
+        "usedBy": [],
+        "dependsOn": [],
+        "isPublicAPI": false
+      }
+    ],
+    [
+      "src/lib/validation/schemas/firma-schema.ts:musteriUpdateFormSchema",
+      {
+        "name": "musteriUpdateFormSchema",
+        "kind": "variable",
+        "file": "src/lib/validation/schemas/firma-schema.ts",
+        "usedBy": [],
+        "dependsOn": [],
+        "isPublicAPI": false
+      }
+    ],
+    [
+      "src/lib/validation/schemas/firma-schema.ts:MusteriCreateFormData",
+      {
+        "name": "MusteriCreateFormData",
+        "kind": "variable",
+        "file": "src/lib/validation/schemas/firma-schema.ts",
+        "usedBy": [],
+        "dependsOn": [],
+        "isPublicAPI": false
+      }
+    ],
+    [
+      "src/lib/validation/schemas/firma-schema.ts:MusteriUpdateFormData",
+      {
+        "name": "MusteriUpdateFormData",
+        "kind": "variable",
+        "file": "src/lib/validation/schemas/firma-schema.ts",
+        "usedBy": [],
+        "dependsOn": [],
+        "isPublicAPI": false
+      }
+    ],
+    [
+      "src/lib/validation/schemas/firma-schema.ts:firmaSchema",
+      {
+        "name": "firmaSchema",
+        "kind": "variable",
+        "file": "src/lib/validation/schemas/firma-schema.ts",
+        "usedBy": [],
+        "dependsOn": [],
+        "isPublicAPI": false
+      }
+    ],
+    [
+      "src/lib/validation/schemas/firma-schema.ts:FirmaFormData",
+      {
+        "name": "FirmaFormData",
+        "kind": "variable",
+        "file": "src/lib/validation/schemas/firma-schema.ts",
+        "usedBy": [],
+        "dependsOn": [],
+        "isPublicAPI": false
+      }
+    ],
+    [
+      "src/lib/validation/schemas/firma-schema.ts:MusteriFormData",
+      {
+        "name": "MusteriFormData",
+        "kind": "variable",
+        "file": "src/lib/validation/schemas/firma-schema.ts",
+        "usedBy": [],
+        "dependsOn": [],
+        "isPublicAPI": false
+      }
+    ],
+    [
+      "src/lib/validation/schemas/firma-schema.ts:firmaCreateSchema",
+      {
+        "name": "firmaCreateSchema",
+        "kind": "variable",
+        "file": "src/lib/validation/schemas/firma-schema.ts",
+        "usedBy": [],
+        "dependsOn": [],
+        "isPublicAPI": false
+      }
+    ],
+    [
+      "src/lib/validation/schemas/firma-schema.ts:firmaUpdateSchema",
+      {
+        "name": "firmaUpdateSchema",
+        "kind": "variable",
+        "file": "src/lib/validation/schemas/firma-schema.ts",
+        "usedBy": [],
+        "dependsOn": [],
+        "isPublicAPI": false
+      }
+    ],
+    [
+      "src/lib/validation/schemas/firma-schema.ts:FirmaCreateFormData",
+      {
+        "name": "FirmaCreateFormData",
+        "kind": "variable",
+        "file": "src/lib/validation/schemas/firma-schema.ts",
+        "usedBy": [],
+        "dependsOn": [],
+        "isPublicAPI": false
+      }
+    ],
+    [
+      "src/lib/validation/schemas/firma-schema.ts:FirmaUpdateFormData",
+      {
+        "name": "FirmaUpdateFormData",
+        "kind": "variable",
+        "file": "src/lib/validation/schemas/firma-schema.ts",
+        "usedBy": [],
+        "dependsOn": [],
+        "isPublicAPI": false
+      }
+    ]
+  ],
+  "edges": [
+    {
+      "from": "src/app/(dashboard)/calendar/data.ts",
+      "to": "src/app/(dashboard)/calendar/types.ts",
+      "specifiers": [
+        "CalendarEvent",
+        "Calendar"
+      ],
+      "isTypeOnly": false
+    },
+    {
+      "from": "src/app/(dashboard)/calendar/data.ts",
+      "to": "src/app/(dashboard)/calendar/data/events.json.ts",
+      "specifiers": [
+        "eventsData"
+      ],
+      "isTypeOnly": false
+    },
+    {
+      "from": "src/app/(dashboard)/calendar/data.ts",
+      "to": "src/app/(dashboard)/calendar/data/event-dates.json.ts",
+      "specifiers": [
+        "eventDatesData"
+      ],
+      "isTypeOnly": false
+    },
+    {
+      "from": "src/app/(dashboard)/calendar/data.ts",
+      "to": "src/app/(dashboard)/calendar/data/calendars.json.ts",
+      "specifiers": [
+        "calendarsData"
+      ],
+      "isTypeOnly": false
+    },
+    {
+      "from": "src/app/(dashboard)/calendar/use-calendar.ts",
+      "to": "src/app/(dashboard)/calendar/types.ts",
+      "specifiers": [
+        "CalendarEvent"
+      ],
+      "isTypeOnly": false
+    },
+    {
+      "from": "src/lib/services/firma-service.ts",
+      "to": "src/lib/services/base-api-service.ts",
+      "specifiers": [
+        "BaseApiService",
+        "ApiResponse"
+      ],
+      "isTypeOnly": false
+    },
+    {
+      "from": "src/app/(dashboard)/mail/use-mail.ts",
+      "to": "src/app/(dashboard)/mail/data.ts",
+      "specifiers": [
+        "Mail"
+      ],
+      "isTypeOnly": true
+    },
+    {
+      "from": "src/app/(dashboard)/mail/use-mail.ts",
+      "to": "src/app/(dashboard)/mail/data.ts",
+      "specifiers": [
+        "mails"
+      ],
+      "isTypeOnly": false
+    },
+    {
+      "from": "src/utils/shadcn-ui-theme-presets.ts",
+      "to": "src/types/theme.ts",
+      "specifiers": [
+        "ThemePreset"
+      ],
+      "isTypeOnly": true
+    },
+    {
+      "from": "src/utils/tweakcn-theme-presets.ts",
+      "to": "src/types/theme.ts",
+      "specifiers": [
+        "ThemePreset"
+      ],
+      "isTypeOnly": true
+    },
+    {
+      "from": "src/lib/services/musteri-service.ts",
+      "to": "src/lib/services/base-api-service.ts",
+      "specifiers": [
+        "BaseApiService",
+        "ApiResponse"
+      ],
+      "isTypeOnly": false
+    }
+  ],
+  "layers": [
+    {
+      "name": "controller",
+      "order": 0,
+      "patterns": [
+        "**/controllers/**",
+        "**/controller/**",
+        "**/*.controller.*"
+      ]
+    },
+    {
+      "name": "service",
+      "order": 1,
+      "patterns": [
+        "**/services/**",
+        "**/service/**",
+        "**/*.service.*"
+      ]
+    },
+    {
+      "name": "repository",
+      "order": 2,
+      "patterns": [
+        "**/repositorys/**",
+        "**/repository/**",
+        "**/*.repository.*"
+      ]
+    },
+    {
+      "name": "util",
+      "order": 3,
+      "patterns": [
+        "**/utils/**",
+        "**/util/**",
+        "**/*.util.*"
+      ]
+    }
+  ],
+  "patterns": [],
+  "adjacency": [
+    [
+      "src/middleware.ts",
+      []
+    ],
+    [
+      "src/app/(dashboard)/calendar/types.ts",
+      []
+    ],
+    [
+      "src/app/(dashboard)/calendar/data.ts",
+      [
+        "src/app/(dashboard)/calendar/types.ts",
+        "src/app/(dashboard)/calendar/data/events.json.ts",
+        "src/app/(dashboard)/calendar/data/event-dates.json.ts",
+        "src/app/(dashboard)/calendar/data/calendars.json.ts"
+      ]
+    ],
+    [
+      "src/app/(dashboard)/calendar/use-calendar.ts",
+      [
+        "src/app/(dashboard)/calendar/types.ts"
+      ]
+    ],
+    [
+      "src/app/(dashboard)/chat/use-chat.ts",
+      []
+    ],
+    [
+      "src/app/(dashboard)/dashboard/schemas/task-schema.ts",
+      []
+    ],
+    [
+      "src/app/(dashboard)/firmalar/[id]/schemas/task-schema.ts",
+      []
+    ],
+    [
+      "src/lib/services/base-api-service.ts",
+      []
+    ],
+    [
+      "src/lib/services/firma-service.ts",
+      [
+        "src/lib/services/base-api-service.ts"
+      ]
+    ],
+    [
+      "src/app/(dashboard)/firmalar/data/schema.ts",
+      []
+    ],
+    [
+      "src/app/(dashboard)/mail/use-mail.ts",
+      [
+        "src/app/(dashboard)/mail/data.ts"
+      ]
+    ],
+    [
+      "src/app/(dashboard)/tasks/data/schema.ts",
+      []
+    ],
+    [
+      "src/lib/database/prisma.ts",
+      []
+    ],
+    [
+      "src/lib/auth.ts",
+      []
+    ],
+    [
+      "src/app/api/auth/[...nextauth]/route.ts",
+      []
+    ],
+    [
+      "src/lib/utils.ts",
+      []
+    ],
+    [
+      "src/app/api/firmalar/route.ts",
+      []
+    ],
+    [
+      "src/app/api/firmalar/[id]/route.ts",
+      []
+    ],
+    [
+      "src/app/api/musteriler/route.ts",
+      []
+    ],
+    [
+      "src/app/api/musteriler/[id]/route.ts",
+      []
+    ],
+    [
+      "src/contexts/theme-context.ts",
+      []
+    ],
+    [
+      "src/hooks/use-theme.ts",
+      []
+    ],
+    [
+      "src/types/theme-customizer.ts",
+      []
+    ],
+    [
+      "src/config/theme-customizer-constants.ts",
+      []
+    ],
+    [
+      "src/types/theme.ts",
+      []
+    ],
+    [
+      "src/utils/shadcn-ui-theme-presets.ts",
+      [
+        "src/types/theme.ts"
+      ]
+    ],
+    [
+      "src/utils/tweakcn-theme-presets.ts",
+      [
+        "src/types/theme.ts"
+      ]
+    ],
+    [
+      "src/config/theme-data.ts",
+      []
+    ],
+    [
+      "src/hooks/use-theme-manager.ts",
+      []
+    ],
+    [
+      "src/hooks/use-circular-transition.ts",
+      []
+    ],
+    [
+      "src/hooks/use-mobile.ts",
+      []
+    ],
+    [
+      "src/components/dynamic-imports.ts",
+      []
+    ],
+    [
+      "src/hooks/use-fullscreen.ts",
+      []
+    ],
+    [
+      "src/hooks/use-sidebar-config.ts",
+      []
+    ],
+    [
+      "src/lib/fonts.ts",
+      []
+    ],
+    [
+      "src/lib/notifications.ts",
+      []
+    ],
+    [
+      "src/lib/data/cities.ts",
+      []
+    ],
+    [
+      "src/lib/services/musteri-service.ts",
+      [
+        "src/lib/services/base-api-service.ts"
+      ]
+    ],
+    [
+      "src/lib/validation/schemas/firma-schema.ts",
+      []
+    ]
+  ]
+}

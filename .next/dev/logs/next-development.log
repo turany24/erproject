@@ -1,0 +1,88 @@
+[00:00:01.307] Server  WARN    ⚠ The "middleware" file convention is deprecated. Please use "proxy" instead. Learn more: https://nextjs.org/docs/messages/middleware-to-proxy
+[00:00:01.461] Server  LOG     ✓ Ready in 1152ms
+[00:00:07.210] Server  WARN    The width(-1) and height(-1) of chart should be greater than 0,
+       please check the style of container, or the props width(100%) and height(100%),
+       or add a minWidth(0) or minHeight(undefined) or use aspect(undefined) to control the
+       height and width.
+[00:00:07.414] Server  WARN    Error: Route "/sozlesmeler/[id]" used `params.id`. `params` is a Promise and must be unwrapped with `await` or `React.use()` before accessing its properties. Learn more: https://nextjs.org/docs/messages/sync-dynamic-apis
+[00:00:07.713] Browser INFO    %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold
+[00:00:08.183] Browser WARN    The width(-1) and height(-1) of chart should be greater than 0,
+       please check the style of container, or the props width(100%) and height(100%),
+       or add a minWidth(0) or minHeight(undefined) or use aspect(undefined) to control the
+       height and width.
+[00:00:08.183] Browser WARN    The width(-1) and height(-1) of chart should be greater than 0,
+       please check the style of container, or the props width(100%) and height(100%),
+       or add a minWidth(0) or minHeight(undefined) or use aspect(undefined) to control the
+       height and width.
+[00:00:08.853] Server  WARN    [next-auth][warn][NEXTAUTH_URL] "\nhttps://next-auth.js.org/warnings#nextauth_url"
+[00:00:35.881] Server  LOG     prisma:query "SELECT `main`.`Sozlesme`.`id`, `main`.`Sozlesme`.`firmaId`, `main`.`Sozlesme`.`siraNo`, `main`.`Sozlesme`.`tur`, `main`.`Sozlesme`.`durum`, `main`.`Sozlesme`.`tarihi`, `main`.`Sozlesme`.`baslagicTarihi`, `main`.`Sozlesme`.`bitisTarihi`, `main`.`Sozlesme`.`projeAdresi`, `main`.`Sozlesme`.`sozlesmeSuresi`, `main`.`Sozlesme`.`kiraUzamaYuzdesi`, `main`.`Sozlesme`.`aylikKiraUcreti`, `main`.`Sozlesme`.`hasarliUrunBedeli`, `main`.`Sozlesme`.`teminatBedeli`, `main`.`Sozlesme`.`iscilikBirimUcreti`, `main`.`Sozlesme`.`geriAlisBedeli`, `main`.`Sozlesme`.`satisBirimUcreti`, `main`.`Sozlesme`.`nakitYuzdesi`, `main`.`Sozlesme`.`cekVadeleri`, `main`.`Sozlesme`.`createdAt`, `main`.`Sozlesme`.`updatedAt` FROM `main`.`Sozlesme` WHERE 1=1 ORDER BY `main`.`Sozlesme`.`firmaId` ASC, `main`.`Sozlesme`.`siraNo` DESC LIMIT ? OFFSET ?"
+[00:00:35.883] Server  LOG     prisma:query "SELECT COUNT(*) AS `_count$_all` FROM (SELECT `main`.`Sozlesme`.`id` FROM `main`.`Sozlesme` WHERE 1=1 LIMIT ? OFFSET ?) AS `sub`"
+[00:00:35.892] Server  LOG     prisma:query "SELECT `main`.`Firma`.`id`, `main`.`Firma`.`unvan` FROM `main`.`Firma` WHERE `main`.`Firma`.`id` IN (?) LIMIT ? OFFSET ?"
+[00:00:35.893] Server  LOG     prisma:query "SELECT `main`.`SozlesmeUrun`.`id`, `main`.`SozlesmeUrun`.`sozlesmeId`, `main`.`SozlesmeUrun`.`urunId`, `main`.`SozlesmeUrun`.`miktar`, `main`.`SozlesmeUrun`.`iscilikUygula`, `main`.`SozlesmeUrun`.`createdAt`, `main`.`SozlesmeUrun`.`updatedAt` FROM `main`.`SozlesmeUrun` WHERE `main`.`SozlesmeUrun`.`sozlesmeId` IN (?) LIMIT ? OFFSET ?"
+[00:00:35.894] Server  LOG     prisma:query "SELECT `main`.`Urun`.`id`, `main`.`Urun`.`ad` FROM `main`.`Urun` WHERE `main`.`Urun`.`id` IN (?) LIMIT ? OFFSET ?"
+[00:00:35.900] Browser WARN    Detected `scroll-behavior: smooth` on the `<html>` element. To disable smooth scrolling during route transitions, add `data-scroll-behavior="smooth"` to your <html> element. Learn more: https://nextjs.org/docs/messages/missing-data-scroll-behavior
+[00:00:35.911] Server  LOG     prisma:query "SELECT `main`.`Sozlesme`.`id`, `main`.`Sozlesme`.`firmaId`, `main`.`Sozlesme`.`siraNo`, `main`.`Sozlesme`.`tur`, `main`.`Sozlesme`.`durum`, `main`.`Sozlesme`.`tarihi`, `main`.`Sozlesme`.`baslagicTarihi`, `main`.`Sozlesme`.`bitisTarihi`, `main`.`Sozlesme`.`projeAdresi`, `main`.`Sozlesme`.`sozlesmeSuresi`, `main`.`Sozlesme`.`kiraUzamaYuzdesi`, `main`.`Sozlesme`.`aylikKiraUcreti`, `main`.`Sozlesme`.`hasarliUrunBedeli`, `main`.`Sozlesme`.`teminatBedeli`, `main`.`Sozlesme`.`iscilikBirimUcreti`, `main`.`Sozlesme`.`geriAlisBedeli`, `main`.`Sozlesme`.`satisBirimUcreti`, `main`.`Sozlesme`.`nakitYuzdesi`, `main`.`Sozlesme`.`cekVadeleri`, `main`.`Sozlesme`.`createdAt`, `main`.`Sozlesme`.`updatedAt` FROM `main`.`Sozlesme` WHERE 1=1 ORDER BY `main`.`Sozlesme`.`firmaId` ASC, `main`.`Sozlesme`.`siraNo` DESC LIMIT ? OFFSET ?"
+[00:00:35.911] Server  LOG     prisma:query "SELECT COUNT(*) AS `_count$_all` FROM (SELECT `main`.`Sozlesme`.`id` FROM `main`.`Sozlesme` WHERE 1=1 LIMIT ? OFFSET ?) AS `sub`"
+[00:00:35.913] Server  LOG     prisma:query "SELECT `main`.`Firma`.`id`, `main`.`Firma`.`unvan` FROM `main`.`Firma` WHERE `main`.`Firma`.`id` IN (?) LIMIT ? OFFSET ?"
+[00:00:35.913] Server  LOG     prisma:query "SELECT `main`.`SozlesmeUrun`.`id`, `main`.`SozlesmeUrun`.`sozlesmeId`, `main`.`SozlesmeUrun`.`urunId`, `main`.`SozlesmeUrun`.`miktar`, `main`.`SozlesmeUrun`.`iscilikUygula`, `main`.`SozlesmeUrun`.`createdAt`, `main`.`SozlesmeUrun`.`updatedAt` FROM `main`.`SozlesmeUrun` WHERE `main`.`SozlesmeUrun`.`sozlesmeId` IN (?) LIMIT ? OFFSET ?"
+[00:00:35.914] Server  LOG     prisma:query "SELECT `main`.`Urun`.`id`, `main`.`Urun`.`ad` FROM `main`.`Urun` WHERE `main`.`Urun`.`id` IN (?) LIMIT ? OFFSET ?"
+[00:00:37.931] Server  WARN    Error: Route "/sozlesmeler/[id]" used `params.id`. `params` is a Promise and must be unwrapped with `await` or `React.use()` before accessing its properties. Learn more: https://nextjs.org/docs/messages/sync-dynamic-apis
+[00:00:38.548] Browser INFO    %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold
+[00:00:39.206] Server  LOG     prisma:query "SELECT `main`.`Sozlesme`.`id`, `main`.`Sozlesme`.`firmaId`, `main`.`Sozlesme`.`siraNo`, `main`.`Sozlesme`.`tur`, `main`.`Sozlesme`.`durum`, `main`.`Sozlesme`.`tarihi`, `main`.`Sozlesme`.`baslagicTarihi`, `main`.`Sozlesme`.`bitisTarihi`, `main`.`Sozlesme`.`projeAdresi`, `main`.`Sozlesme`.`sozlesmeSuresi`, `main`.`Sozlesme`.`kiraUzamaYuzdesi`, `main`.`Sozlesme`.`aylikKiraUcreti`, `main`.`Sozlesme`.`hasarliUrunBedeli`, `main`.`Sozlesme`.`teminatBedeli`, `main`.`Sozlesme`.`iscilikBirimUcreti`, `main`.`Sozlesme`.`geriAlisBedeli`, `main`.`Sozlesme`.`satisBirimUcreti`, `main`.`Sozlesme`.`nakitYuzdesi`, `main`.`Sozlesme`.`cekVadeleri`, `main`.`Sozlesme`.`createdAt`, `main`.`Sozlesme`.`updatedAt` FROM `main`.`Sozlesme` WHERE `main`.`Sozlesme`.`id` = ? LIMIT ? OFFSET ?"
+[00:00:39.208] Server  LOG     prisma:query "SELECT `main`.`Firma`.`id`, `main`.`Firma`.`unvan` FROM `main`.`Firma` WHERE `main`.`Firma`.`id` IN (NULL) LIMIT ? OFFSET ?"
+[00:00:39.208] Server  LOG     prisma:query "SELECT `main`.`SozlesmeUrun`.`id`, `main`.`SozlesmeUrun`.`sozlesmeId`, `main`.`SozlesmeUrun`.`urunId`, `main`.`SozlesmeUrun`.`miktar`, `main`.`SozlesmeUrun`.`iscilikUygula`, `main`.`SozlesmeUrun`.`createdAt`, `main`.`SozlesmeUrun`.`updatedAt` FROM `main`.`SozlesmeUrun` WHERE `main`.`SozlesmeUrun`.`sozlesmeId` IN (NULL) LIMIT ? OFFSET ?"
+[00:00:39.209] Server  LOG     prisma:query "SELECT `main`.`Urun`.`id`, `main`.`Urun`.`ad` FROM `main`.`Urun` WHERE `main`.`Urun`.`id` IN (NULL) LIMIT ? OFFSET ?"
+[00:00:41.080] Server  LOG     prisma:query "SELECT `main`.`Sozlesme`.`id`, `main`.`Sozlesme`.`firmaId`, `main`.`Sozlesme`.`siraNo`, `main`.`Sozlesme`.`tur`, `main`.`Sozlesme`.`durum`, `main`.`Sozlesme`.`tarihi`, `main`.`Sozlesme`.`baslagicTarihi`, `main`.`Sozlesme`.`bitisTarihi`, `main`.`Sozlesme`.`projeAdresi`, `main`.`Sozlesme`.`sozlesmeSuresi`, `main`.`Sozlesme`.`kiraUzamaYuzdesi`, `main`.`Sozlesme`.`aylikKiraUcreti`, `main`.`Sozlesme`.`hasarliUrunBedeli`, `main`.`Sozlesme`.`teminatBedeli`, `main`.`Sozlesme`.`iscilikBirimUcreti`, `main`.`Sozlesme`.`geriAlisBedeli`, `main`.`Sozlesme`.`satisBirimUcreti`, `main`.`Sozlesme`.`nakitYuzdesi`, `main`.`Sozlesme`.`cekVadeleri`, `main`.`Sozlesme`.`createdAt`, `main`.`Sozlesme`.`updatedAt` FROM `main`.`Sozlesme` WHERE `main`.`Sozlesme`.`id` = ? LIMIT ? OFFSET ?"
+[00:00:41.081] Server  LOG     prisma:query "SELECT `main`.`Firma`.`id`, `main`.`Firma`.`unvan` FROM `main`.`Firma` WHERE `main`.`Firma`.`id` IN (NULL) LIMIT ? OFFSET ?"
+[00:00:41.081] Server  LOG     prisma:query "SELECT `main`.`SozlesmeUrun`.`id`, `main`.`SozlesmeUrun`.`sozlesmeId`, `main`.`SozlesmeUrun`.`urunId`, `main`.`SozlesmeUrun`.`miktar`, `main`.`SozlesmeUrun`.`iscilikUygula`, `main`.`SozlesmeUrun`.`createdAt`, `main`.`SozlesmeUrun`.`updatedAt` FROM `main`.`SozlesmeUrun` WHERE `main`.`SozlesmeUrun`.`sozlesmeId` IN (NULL) LIMIT ? OFFSET ?"
+[00:00:41.082] Server  LOG     prisma:query "SELECT `main`.`Urun`.`id`, `main`.`Urun`.`ad` FROM `main`.`Urun` WHERE `main`.`Urun`.`id` IN (NULL) LIMIT ? OFFSET ?"
+[00:00:41.130] Server  LOG     prisma:query "SELECT `main`.`Sozlesme`.`id`, `main`.`Sozlesme`.`firmaId`, `main`.`Sozlesme`.`siraNo`, `main`.`Sozlesme`.`tur`, `main`.`Sozlesme`.`durum`, `main`.`Sozlesme`.`tarihi`, `main`.`Sozlesme`.`baslagicTarihi`, `main`.`Sozlesme`.`bitisTarihi`, `main`.`Sozlesme`.`projeAdresi`, `main`.`Sozlesme`.`sozlesmeSuresi`, `main`.`Sozlesme`.`kiraUzamaYuzdesi`, `main`.`Sozlesme`.`aylikKiraUcreti`, `main`.`Sozlesme`.`hasarliUrunBedeli`, `main`.`Sozlesme`.`teminatBedeli`, `main`.`Sozlesme`.`iscilikBirimUcreti`, `main`.`Sozlesme`.`geriAlisBedeli`, `main`.`Sozlesme`.`satisBirimUcreti`, `main`.`Sozlesme`.`nakitYuzdesi`, `main`.`Sozlesme`.`cekVadeleri`, `main`.`Sozlesme`.`createdAt`, `main`.`Sozlesme`.`updatedAt` FROM `main`.`Sozlesme` WHERE `main`.`Sozlesme`.`id` = ? LIMIT ? OFFSET ?"
+[00:00:41.131] Server  LOG     prisma:query "SELECT `main`.`Firma`.`id`, `main`.`Firma`.`unvan` FROM `main`.`Firma` WHERE `main`.`Firma`.`id` IN (NULL) LIMIT ? OFFSET ?"
+[00:00:41.131] Server  LOG     prisma:query "SELECT `main`.`SozlesmeUrun`.`id`, `main`.`SozlesmeUrun`.`sozlesmeId`, `main`.`SozlesmeUrun`.`urunId`, `main`.`SozlesmeUrun`.`miktar`, `main`.`SozlesmeUrun`.`iscilikUygula`, `main`.`SozlesmeUrun`.`createdAt`, `main`.`SozlesmeUrun`.`updatedAt` FROM `main`.`SozlesmeUrun` WHERE `main`.`SozlesmeUrun`.`sozlesmeId` IN (NULL) LIMIT ? OFFSET ?"
+[00:00:41.132] Server  LOG     prisma:query "SELECT `main`.`Urun`.`id`, `main`.`Urun`.`ad` FROM `main`.`Urun` WHERE `main`.`Urun`.`id` IN (NULL) LIMIT ? OFFSET ?"
+[00:00:47.630] Server  WARN    The width(-1) and height(-1) of chart should be greater than 0,
+       please check the style of container, or the props width(100%) and height(100%),
+       or add a minWidth(0) or minHeight(undefined) or use aspect(undefined) to control the
+       height and width.
+[00:00:47.643] Server  WARN    The width(-1) and height(-1) of chart should be greater than 0,
+       please check the style of container, or the props width(100%) and height(100%),
+       or add a minWidth(0) or minHeight(undefined) or use aspect(undefined) to control the
+       height and width.
+[00:00:47.700] Server  WARN    The width(-1) and height(-1) of chart should be greater than 0,
+       please check the style of container, or the props width(100%) and height(100%),
+       or add a minWidth(0) or minHeight(undefined) or use aspect(undefined) to control the
+       height and width.
+[00:00:47.912] Server  LOG     ✓ Compiled in 467ms
+[00:00:48.262] Browser INFO    %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold
+[00:00:49.203] Browser WARN    The width(-1) and height(-1) of chart should be greater than 0,
+       please check the style of container, or the props width(100%) and height(100%),
+       or add a minWidth(0) or minHeight(undefined) or use aspect(undefined) to control the
+       height and width.
+[00:00:49.203] Browser WARN    The width(-1) and height(-1) of chart should be greater than 0,
+       please check the style of container, or the props width(100%) and height(100%),
+       or add a minWidth(0) or minHeight(undefined) or use aspect(undefined) to control the
+       height and width.
+[00:00:49.203] Browser WARN    The width(-1) and height(-1) of chart should be greater than 0,
+       please check the style of container, or the props width(100%) and height(100%),
+       or add a minWidth(0) or minHeight(undefined) or use aspect(undefined) to control the
+       height and width.
+[00:00:49.203] Browser WARN    The width(-1) and height(-1) of chart should be greater than 0,
+       please check the style of container, or the props width(100%) and height(100%),
+       or add a minWidth(0) or minHeight(undefined) or use aspect(undefined) to control the
+       height and width.
+[00:00:49.203] Browser WARN    The width(-1) and height(-1) of chart should be greater than 0,
+       please check the style of container, or the props width(100%) and height(100%),
+       or add a minWidth(0) or minHeight(undefined) or use aspect(undefined) to control the
+       height and width.
+[00:00:49.203] Browser WARN    The width(-1) and height(-1) of chart should be greater than 0,
+       please check the style of container, or the props width(100%) and height(100%),
+       or add a minWidth(0) or minHeight(undefined) or use aspect(undefined) to control the
+       height and width.
+[00:01:58.536] Browser WARN    The width(-1) and height(-1) of chart should be greater than 0,
+       please check the style of container, or the props width(100%) and height(100%),
+       or add a minWidth(0) or minHeight(undefined) or use aspect(undefined) to control the
+       height and width.
+[00:01:58.536] Browser WARN    The width(-1) and height(-1) of chart should be greater than 0,
+       please check the style of container, or the props width(100%) and height(100%),
+       or add a minWidth(0) or minHeight(undefined) or use aspect(undefined) to control the
+       height and width.

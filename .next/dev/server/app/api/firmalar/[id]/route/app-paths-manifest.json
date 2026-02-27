@@ -1,0 +1,3 @@
+{
+  "/api/firmalar/[id]/route": "app/api/firmalar/[id]/route.js"
+}
